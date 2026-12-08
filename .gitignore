@@ -1,0 +1,25 @@
+node_modules/
+*.log
+.env
+miniprogram/logs/
+# 运行时上传的图片不提交 Git
+server/uploads/
+
+# 数据库备份目录（防御性忽略项目内同名目录）
+backups/
+
+# 证书与私钥（微信支付商户私钥、平台证书、HTTPS 证书）绝不入库
+*.pem
+*.key
+*.p12
+*.pfx
+cert/
+certs/
+
+# 小程序开发者专属配置（每人本机不同，不入库）
+miniprogram/project.private.config.json
+
+# 自动化测试的临时产物（生成的测试密钥、结果 json）
+server/tests/tmp/
+server/tests/result-*.json
+server/tests/run-all-result.json
