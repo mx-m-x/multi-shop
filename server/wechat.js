@@ -12,10 +12,27 @@
 //
 // 只使用 Node.js 内置 https，不引入任何新依赖。
 
+const http = require('http');
 const https = require('https');
 
 const JSCODE2SESSION_HOST = 'api.weixin.qq.com';
 const JSCODE2SESSION_PATH = '/sns/jscode2session';
+
+function resolveWechatEndpoint() {
+  const custom =
+    process.env.NODE_ENV !== 'production' && typeof process.env.WECHAT_API_BASE_URL === 'string'
+      ? process.env.WECHAT_API_BASE_URL.trim()
+      : '';
+  if (custom) {
+    const parsed = new URL(custom);
+    return {
+      client: parsed.protocol === 'http:' ? http : https,
+      host: parsed.hostname,
+      port: parsed.port ? Number(parsed.port) : parsed.protocol === 'http:' ? 80 : 443
+    };
+  }
+  return { client: https, host: JSCODE2SESSION_HOST, port: 443 };
+}
 
 // 微信响应体不会很大，给个上限，避免异常响应把内存吃满
 const MAX_RESPONSE_BYTES = 16 * 1024;
@@ -104,10 +121,12 @@ function codeToOpenid(code, options) {
       }
     }
 
-    const request = https.request(
+    const endpoint = resolveWechatEndpoint();
+    const request = endpoint.client.request(
       {
         method: 'GET',
-        host: JSCODE2SESSION_HOST,
+        host: endpoint.host,
+        port: endpoint.port,
         path: JSCODE2SESSION_PATH + '?' + query.toString(),
         timeout: timeoutMs,
         headers: {

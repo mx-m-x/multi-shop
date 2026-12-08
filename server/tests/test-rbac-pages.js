@@ -3,7 +3,7 @@
 
 const path = require('path');
 
-const MINI = process.platform === 'win32' ? path.join(__dirname, '..', '..', 'miniprogram') : '/mnt/d/code/multi-shop/miniprogram';
+const MINI = path.join(__dirname, '..', '..', 'miniprogram');
 const results = [];
 
 function record(name, ok, detail) {

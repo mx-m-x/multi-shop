@@ -126,6 +126,9 @@ jobs:
           NODE_ENV=development
           ENABLE_DEV_PAYMENT=true
           RL_CREATE_ORDER_MAX=200
+          WECHAT_APP_ID=wx_ci_mock_appid
+          WECHAT_APP_SECRET=ci_mock_wechat_secret_placeholder
+          WECHAT_API_BASE_URL=http://127.0.0.1:3999
           EOF
 
       - name: Import schema.sql and verify idempotent migrations (x2)
@@ -170,9 +173,13 @@ jobs:
       - name: Start API server & run full 27-suite regression tests
         working-directory: server
         run: |
+          # 启动本地微信 jscode2session 离线 mock（避免在 CI 中依赖真实 AppSecret 或外网微信接口）
+          node -e "require('http').createServer((req, res) => { res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ errcode: 40029, errmsg: 'invalid code' })); }).listen(3999, '127.0.0.1');" &
+          WX_MOCK_PID=$!
+
           node index.js > /tmp/multi-shop-ci.log 2>&1 &
           SERVER_PID=$!
-          trap 'kill ${SERVER_PID} 2>/dev/null || true' EXIT
+          trap 'kill ${SERVER_PID} ${WX_MOCK_PID} 2>/dev/null || true' EXIT
 
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:3000/api/health >/dev/null 2>&1; then

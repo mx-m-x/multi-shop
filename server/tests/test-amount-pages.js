@@ -3,9 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const MINI =
-  process.platform === 'win32'
-    ? path.join(__dirname, '..', '..', 'miniprogram')
-    : '/mnt/d/code/multi-shop/miniprogram';
+  path.join(__dirname, '..', '..', 'miniprogram');
 const API = 'http://127.1:3000';
 const results = [];
 

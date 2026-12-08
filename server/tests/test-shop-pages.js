@@ -1,7 +1,7 @@
-﻿// 第 16 轮页面逻辑测试（mock wx）：营业状态展示、售罄不可选、商家设置营业时间、下单被拒处理
+// 第 16 轮页面逻辑测试（mock wx）：营业状态展示、售罄不可选、商家设置营业时间、下单被拒处理
 
 const path = require('path');
-const MINI = process.platform === 'win32' ? path.join(__dirname, '..', '..', 'miniprogram') : '/mnt/d/code/multi-shop/miniprogram';
+const MINI = path.join(__dirname, '..', '..', 'miniprogram');
 const results = [];
 
 function record(name, ok, detail) {

@@ -314,7 +314,9 @@ async function main() {
   record('启用后可重新登录', Boolean(restoredToken), '登录失败');
 
   // ---------- 10. 不能禁用自己 / 最后一名超管 ----------
-  res = await request('PATCH', '/api/super-admin/users/33/status', { status: 'disabled', reason: '禁用自己' }, owner);
+  const [selfOwnerRows] = await conn.query("SELECT id FROM users WHERE username = ? LIMIT 1", [SUPER_ADMIN_USER]);
+  const selfOwnerId = selfOwnerRows[0].id;
+  res = await request('PATCH', '/api/super-admin/users/' + selfOwnerId + '/status', { status: 'disabled', reason: '禁用自己' }, owner);
   record('不能禁用自己的账号', res.status === 400 || res.status === 409, 'status=' + res.status + ' body=' + JSON.stringify(res.body).slice(0, 120));
 
   const [ownerRows] = await conn.query(
