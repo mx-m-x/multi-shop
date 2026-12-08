@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="header">
+    <view class="header-title">审计日志</view>
+    <view class="header-sub">只读记录：启用/禁用、授予/回收管理员、查看订单与查看日志本身</view>
+  </view>
+
+  <picker mode="selector" range="{{actions}}" range-key="label" value="{{actionIndex}}" bindchange="onActionChange">
+    <view class="picker">{{actions[actionIndex].label}} ▾</view>
+  </picker>
+
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">{{errorMessage}}</view>
+
+  <view wx:elif="{{list.length === 0}}" class="state">暂无日志</view>
+
+  <block wx:else>
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="card-head">
+        <view class="card-name">{{item.action}}</view>
+        <view class="card-id">#{{item.id}}</view>
+      </view>
+
+      <view class="card-line">操作者：用户 {{item.actor_user_id}}</view>
+      <view class="card-line">目标：{{item.target_text}}</view>
+      <view class="card-line">原因：{{item.reason_text}}</view>
+      <view class="card-line">时间：{{item.created_at}}</view>
+      <view class="card-line" wx:if="{{item.ip}}">IP：{{item.ip}}</view>
+    </view>
+
+    <view wx:if="{{loadingMore}}" class="state">加载更多…</view>
+    <view wx:elif="{{!hasMore}}" class="state">没有更多了</view>
+  </block>
+</view>

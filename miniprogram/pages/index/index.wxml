@@ -1,0 +1,61 @@
+<view class="page">
+  <view class="hero-card">
+    <image class="hero-bg" src="/assets/hero-banner.jpg" mode="aspectFill" />
+    <view class="hero-overlay">
+      <view class="hero-title">校园精选好味</view>
+      <view class="hero-sub">多商家直连 · 现点现做 · 极速送达</view>
+    </view>
+  </view>
+
+  <view class="header">
+    <view class="title">附近店铺</view>
+    <button class="order-btn" size="mini" bindtap="goToOrders">我的订单</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">
+    正在加载店铺...
+  </view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">
+    {{errorMessage}}
+  </view>
+
+  <view wx:elif="{{shops.length === 0}}" class="state">
+    暂无店铺
+  </view>
+
+  <block wx:else>
+    <view
+      class="shop-card"
+      wx:for="{{shops}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goToShopDetail"
+    >
+      <image
+        wx:if="{{item.logoUrl}}"
+        class="shop-logo"
+        src="{{item.logoUrl}}"
+        mode="aspectFill"
+        data-index="{{index}}"
+        binderror="onLogoError"
+      />
+      <image
+        wx:else
+        class="shop-logo shop-logo-default"
+        src="/assets/default-shop.jpg"
+        mode="aspectFill"
+      />
+      <view class="shop-main">
+        <view class="shop-name">
+          <text class="shop-name-text">{{item.name}}</text>
+          <text class="shop-state {{item.isOpen ? 'shop-state-open' : 'shop-state-closed'}}">{{item.statusText}}</text>
+        </view>
+        <view wx:if="{{item.hoursText}}" class="shop-info">营业时间：{{item.hoursText}}</view>
+        <view class="shop-info">地址：{{item.address || '校园商圈'}}</view>
+        <view wx:if="{{item.phone}}" class="shop-info">电话：{{item.phone}}</view>
+      </view>
+      <view class="shop-arrow">›</view>
+    </view>
+  </block>
+</view>

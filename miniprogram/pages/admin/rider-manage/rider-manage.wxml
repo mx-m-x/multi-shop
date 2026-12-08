@@ -1,0 +1,111 @@
+<view class="page">
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="value"
+      class="tab {{status === item.value ? 'tab-active' : ''}}"
+      data-status="{{item.value}}"
+      bindtap="switchTab"
+    >{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">{{errorMessage}}</view>
+
+  <view wx:elif="{{list.length === 0}}" class="state">
+    暂无{{status === 'pending' ? '待审核的' : ''}}骑手
+  </view>
+
+  <block wx:else>
+    <view class="card" wx:for="{{list}}" wx:key="user_id">
+      <view class="card-head">
+        <view class="card-name">{{item.nickname || item.username || ('用户' + item.user_id)}}</view>
+        <view class="card-status status-{{item.status}}">{{item.status_text}}</view>
+      </view>
+
+      <view class="card-line">用户 ID：{{item.user_id}}<block wx:if="{{item.username}}"> · 账号：{{item.username}}</block></view>
+      <view class="card-line" wx:if="{{item.display_name}}">称呼：{{item.display_name}}</view>
+      <view class="card-line" wx:if="{{item.phone}}">联系手机号：{{item.phone}}</view>
+      <view class="card-line">配送中 {{item.active_orders}} / 上限 {{item.max_active_orders}} 单</view>
+      <view class="card-line" wx:if="{{item.status === 'rejected' && item.reject_reason}}">驳回原因：{{item.reject_reason}}</view>
+      <view class="card-line dim" wx:if="{{item.applied_at}}">申请时间：{{item.applied_at}}</view>
+
+      <view class="card-actions">
+        <block wx:if="{{item.status === 'pending'}}">
+          <button
+            class="ghost-btn"
+            data-id="{{item.user_id}}"
+            bindtap="openRejectPanel"
+            disabled="{{actingId === item.user_id}}"
+          >驳回</button>
+
+          <button
+            class="primary-btn"
+            data-id="{{item.user_id}}"
+            bindtap="approve"
+            loading="{{actingId === item.user_id}}"
+            disabled="{{actingId === item.user_id}}"
+          >通过</button>
+        </block>
+
+        <block wx:elif="{{item.status === 'approved'}}">
+          <button
+            class="ghost-btn danger"
+            data-id="{{item.user_id}}"
+            data-active="{{item.active_orders}}"
+            bindtap="suspend"
+            loading="{{actingId === item.user_id}}"
+            disabled="{{actingId === item.user_id}}"
+          >暂停接单</button>
+        </block>
+
+        <block wx:elif="{{item.status === 'suspended'}}">
+          <button
+            class="primary-btn"
+            data-id="{{item.user_id}}"
+            bindtap="resume"
+            loading="{{actingId === item.user_id}}"
+            disabled="{{actingId === item.user_id}}"
+          >恢复接单</button>
+        </block>
+
+        <view wx:elif="{{item.status === 'rejected'}}" class="card-hint">
+          等待该用户修改后重新提交
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{hasMore}}" class="more-bar">
+      <button class="ghost-btn" loading="{{loadingMore}}" disabled="{{loadingMore}}" bindtap="loadMore">
+        {{loadingMore ? '加载中…' : '加载更多'}}
+      </button>
+    </view>
+
+    <view wx:else class="list-end">共 {{total}} 条，已全部加载</view>
+  </block>
+
+  <view class="reject-mask" wx:if="{{showRejectPanel}}">
+    <view class="reject-panel">
+      <view class="reject-title">驳回申请（用户 ID {{rejectId}}）</view>
+
+      <textarea
+        class="reject-input"
+        maxlength="255"
+        placeholder="请填写驳回理由，申请者会看到这段说明"
+        value="{{rejectReason}}"
+        bindinput="onRejectReasonInput"
+      />
+
+      <view class="reject-actions">
+        <button class="ghost-btn" bindtap="cancelReject">取消</button>
+        <button
+          class="primary-btn"
+          loading="{{actingId === rejectId && actingId !== 0}}"
+          disabled="{{actingId !== 0}}"
+          bindtap="submitReject"
+        >确认驳回</button>
+      </view>
+    </view>
+  </view>
+</view>

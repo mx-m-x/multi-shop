@@ -1,0 +1,75 @@
+<view class="page">
+  <view class="header">
+    <view class="title">
+      {{shopName || '商品管理'}}
+      <text wx:if="{{shopStatusText}}" class="shop-open-state">{{shopStatusText}}{{shopHoursText ? '（' + shopHoursText + '）' : ''}}</text>
+    </view>
+    <button class="add-btn" size="mini" bindtap="goToAddProduct">添加商品</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">
+    正在加载商品...
+  </view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">
+    {{errorMessage}}
+  </view>
+
+  <view wx:elif="{{products.length === 0}}" class="state">
+    暂无商品
+  </view>
+
+  <block wx:else>
+    <view
+      class="product-card"
+      wx:for="{{products}}"
+      wx:key="id"
+    >
+      <image
+        wx:if="{{item.imageUrl}}"
+        class="product-img"
+        src="{{item.imageUrl}}"
+        mode="aspectFill"
+        data-index="{{index}}"
+        binderror="onImageError"
+      />
+      <view wx:else class="product-img product-img-empty">暂无图片</view>
+      <view class="product-body">
+        <view class="product-name">{{item.name}}</view>
+        <view class="product-price">{{item.priceYuan}} 元</view>
+        <view wx:if="{{item.description}}" class="product-desc">{{item.description}}</view>
+        <view class="product-status product-status-{{item.status}}">{{item.status === 'on_sale' ? '在售' : '已下架'}}</view>
+        <view wx:if="{{item.isSoldOut}}" class="product-status product-status-soldout">已售罄</view>
+      </view>
+
+      <view class="product-actions">
+        <button
+          class="manage-btn"
+          size="mini"
+          data-id="{{item.id}}"
+          data-status="{{item.status}}"
+          loading="{{togglingId === item.id}}"
+          disabled="{{togglingId === item.id}}"
+          bindtap="toggleProductStatus"
+        >{{item.status === 'on_sale' ? '下架' : '上架'}}</button>
+
+        <button
+          class="manage-btn manage-btn-soldout"
+          size="mini"
+          data-id="{{item.id}}"
+          data-sold-out="{{item.isSoldOut}}"
+          loading="{{soldOutId === item.id}}"
+          disabled="{{soldOutId === item.id}}"
+          bindtap="toggleSoldOut"
+        >{{item.isSoldOut ? '恢复销售' : '标记售罄'}}</button>
+
+        <button
+          class="manage-btn"
+          size="mini"
+          data-id="{{item.id}}"
+          bindtap="goToEditProduct"
+        >编辑</button>
+      </view>
+    </view>
+  </block>
+</view>

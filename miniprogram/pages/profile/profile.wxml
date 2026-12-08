@@ -1,0 +1,50 @@
+<view class="page">
+  <view class="header">
+    <view class="header-title">个人资料</view>
+    <view class="header-sub">手机号用于平台给商家开店/绑定账号时定位你的账号，请填常用号码。</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">{{errorMessage}}</view>
+
+  <block wx:else>
+    <view class="card">
+      <view class="card-title">账号信息</view>
+      <view class="row">
+        <text class="row-label">昵称</text>
+        <text class="row-value">{{account.nickname || '—'}}</text>
+      </view>
+      <view class="row">
+        <text class="row-label">用户名</text>
+        <text class="row-value">{{account.username || '（微信登录未设置）'}}</text>
+      </view>
+      <view class="row">
+        <text class="row-label">用户 ID</text>
+        <text class="row-value">{{account.id}}</text>
+      </view>
+      <view class="row">
+        <text class="row-label">微信</text>
+        <text class="row-value">{{account.wechatBound ? '已绑定' : '未绑定'}}</text>
+      </view>
+      <view class="row">
+        <text class="row-label">当前手机号</text>
+        <text class="row-value">{{account.phone || '未填写'}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">手机号</view>
+      <input
+        class="field-input"
+        type="number"
+        maxlength="11"
+        value="{{phoneInput}}"
+        placeholder="请输入 11 位手机号"
+        bindinput="onPhoneInput"
+      />
+      <view class="tip">保存后平台可用这个号码为你开店、绑定商家账号；同一号码只能绑定一个账号。</view>
+      <button class="primary-btn" loading="{{saving}}" disabled="{{saving}}" bindtap="savePhone">保存手机号</button>
+    </view>
+  </block>
+</view>

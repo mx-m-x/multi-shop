@@ -1,0 +1,53 @@
+<view class="page">
+  <view class="title">商家订单</view>
+
+  <view class="tabs">
+    <view
+      wx:for="{{scopes}}"
+      wx:key="value"
+      class="tab {{scope === item.value ? 'tab-active' : ''}}"
+      data-scope="{{item.value}}"
+      bindtap="switchScope"
+    >{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">
+    正在加载订单...
+  </view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">
+    {{errorMessage}}
+  </view>
+
+  <view wx:elif="{{orders.length === 0}}" class="state">
+    暂无{{scopeLabel}}订单
+  </view>
+
+  <block wx:else>
+    <view
+      class="order-card"
+      wx:for="{{orders}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goToDetail"
+    >
+      <view class="order-head">
+        <view class="shop-name">{{item.shop_name}}</view>
+        <view class="status">{{item.statusText}}</view>
+      </view>
+      <view class="order-no">订单号：{{item.order_no}}</view>
+      <view class="order-time">{{item.createdAtText}}</view>
+      <view class="order-refund" wx:if="{{item.refundText}}">退款 {{item.refundAmountYuan}} 元 · {{item.refundText}}</view>
+      <view class="order-refund order-after-sale" wx:if="{{item.hasPendingAfterSale}}">顾客申请取消，待你审核</view>
+      <view class="order-foot">
+        <view class="order-count">共 {{item.item_count}} 件</view>
+        <view class="order-total">合计 {{item.totalYuan}} 元</view>
+        <view class="order-arrow">›</view>
+      </view>
+    </view>
+
+    <view wx:if="{{loadingMore}}" class="state">正在加载更多...</view>
+    <view wx:elif="{{hasMore}}" class="state more-hint" bindtap="loadMore">上拉或点击加载更多</view>
+    <view wx:else class="state more-end">共 {{total}} 笔，没有更多了</view>
+  </block>
+</view>

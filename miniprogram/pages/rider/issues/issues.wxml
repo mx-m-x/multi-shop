@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="tabs">
+    <view
+      class="tab {{statusIndex === index ? 'tab-active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="value"
+      data-index="{{index}}"
+      bindtap="onTabChange"
+    >{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">{{errorMessage}}</view>
+
+  <view wx:elif="{{list.length === 0}}" class="state">暂无异常上报记录</view>
+
+  <block wx:else>
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="card-head">
+        <view class="card-name">{{item.issue_type_text}}</view>
+        <view class="status-tag status-{{item.status}}">{{item.status_text}}</view>
+      </view>
+
+      <view class="card-line">订单号：{{item.order_no || '—'}}</view>
+      <view class="card-line">店铺：{{item.shop_name || '—'}}</view>
+      <view class="card-line">订单状态：{{item.order_status_text || '—'}}</view>
+      <view class="card-line" wx:if="{{item.descriptionText}}">说明：{{item.descriptionText}}</view>
+      <view class="card-line">上报时间：{{item.createdText}}</view>
+      <view class="card-hint" wx:if="{{item.hintText}}">{{item.hintText}}</view>
+    </view>
+
+    <view wx:if="{{loadingMore}}" class="state">加载更多…</view>
+    <view wx:elif="{{!hasMore}}" class="state">没有更多了</view>
+  </block>
+</view>

@@ -1,0 +1,73 @@
+<view class="page">
+  <view class="header">
+    <view class="title">我的店铺</view>
+    <button class="add-btn" size="mini" bindtap="goToAddShop">添加店铺</button>
+  </view>
+
+  <view class="entry-bar" bindtap="goToOrderList">
+    <view class="entry-text">订单管理</view>
+    <view class="entry-arrow">›</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">
+    正在加载店铺...
+  </view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">
+    {{errorMessage}}
+  </view>
+
+  <view wx:elif="{{shops.length === 0}}" class="state">
+    暂无店铺，请先添加
+  </view>
+
+  <block wx:else>
+    <view
+      class="shop-card"
+      wx:for="{{shops}}"
+      wx:key="id"
+    >
+      <view class="shop-head">
+        <image
+          wx:if="{{item.logoUrl}}"
+          class="shop-logo"
+          src="{{item.logoUrl}}"
+          mode="aspectFill"
+          data-index="{{index}}"
+          binderror="onLogoError"
+        />
+        <view class="shop-name">{{item.name}}</view>
+      </view>
+      <view class="shop-info">地址：{{item.address}}</view>
+      <view class="shop-info">电话：{{item.phone}}</view>
+      <view class="shop-info">
+        状态：<text class="shop-status shop-status-{{item.status}}">{{item.status === 'online' ? '营业中' : '休息中'}}</text>
+      </view>
+      <view class="card-actions">
+        <button
+          class="manage-btn"
+          size="mini"
+          data-id="{{item.id}}"
+          data-status="{{item.status}}"
+          loading="{{togglingId === item.id}}"
+          disabled="{{togglingId === item.id}}"
+          bindtap="toggleShopStatus"
+        >{{item.status === 'online' ? '设为休息' : '开始营业'}}</button>
+
+        <button
+          class="manage-btn"
+          size="mini"
+          data-id="{{item.id}}"
+          bindtap="goToEditShop"
+        >编辑</button>
+
+        <button
+          class="manage-btn"
+          size="mini"
+          data-id="{{item.id}}"
+          bindtap="goToProducts"
+        >管理商品</button>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="title">登录</view>
+  <view class="subtitle">使用用户名和密码登录</view>
+
+  <view class="form">
+    <view class="field">
+      <view class="label">用户名</view>
+      <input
+        class="input"
+        value="{{username}}"
+        maxlength="20"
+        placeholder="请输入用户名"
+        bindinput="onUsernameInput"
+      />
+    </view>
+
+    <view class="field field-last">
+      <view class="label">密码</view>
+      <input
+        class="input"
+        value="{{password}}"
+        maxlength="72"
+        password="{{true}}"
+        placeholder="请输入密码"
+        bindinput="onPasswordInput"
+      />
+    </view>
+  </view>
+
+  <button
+    class="submit-btn {{submitting ? 'submit-btn-disabled' : ''}}"
+    loading="{{submitting}}"
+    disabled="{{submitting || wechatLogging}}"
+    bindtap="submit"
+  >{{submitting ? '登录中...' : '登录'}}</button>
+
+  <view class="divider">
+    <view class="divider-line"></view>
+    <text class="divider-text">或</text>
+    <view class="divider-line"></view>
+  </view>
+
+  <button
+    class="wechat-btn {{wechatLogging ? 'wechat-btn-disabled' : ''}}"
+    loading="{{wechatLogging}}"
+    disabled="{{wechatLogging || submitting}}"
+    bindtap="wechatLogin"
+  >{{wechatLogging ? '微信登录中...' : '微信登录'}}</button>
+
+  <view class="wechat-tip">首次使用微信登录会自动创建一个顾客账号</view>
+
+  <view class="link-row" bindtap="goToRegister">
+    <text class="link-text">没有账号，去注册</text>
+  </view>
+</view>

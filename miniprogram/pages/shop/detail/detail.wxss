@@ -1,0 +1,255 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx 24rpx 170rpx;
+  background: #f6f7fb;
+  box-sizing: border-box;
+}
+
+.state {
+  padding: 60rpx 24rpx;
+  font-size: 28rpx;
+  color: #64748b;
+  text-align: center;
+}
+
+.error {
+  color: #dc2626;
+}
+
+.shop-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.05);
+}
+
+.shop-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.shop-logo {
+  width: 124rpx;
+  height: 124rpx;
+  border-radius: 20rpx;
+  background: #fff5ee;
+  margin-right: 22rpx;
+  flex-shrink: 0;
+}
+
+.shop-logo-default {
+  border: 1rpx solid #ffe6d6;
+}
+
+.shop-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.shop-info {
+  font-size: 24rpx;
+  color: #64748b;
+  margin-top: 8rpx;
+  line-height: 1.4;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 20rpx;
+}
+
+.product-card {
+  display: flex;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 6rpx 20rpx rgba(15, 23, 42, 0.04);
+}
+
+.product-img {
+  width: 148rpx;
+  height: 148rpx;
+  border-radius: 18rpx;
+  margin-right: 22rpx;
+  flex-shrink: 0;
+  background: #fff7f0;
+}
+
+.product-img-default {
+  border: 1rpx solid #ffe6d6;
+}
+
+.product-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.product-price {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #ff6b35;
+  margin-top: 10rpx;
+}
+
+.product-desc {
+  font-size: 24rpx;
+  color: #64748b;
+  margin-top: 8rpx;
+  line-height: 1.4;
+}
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 16rpx;
+}
+
+.qty-btn {
+  width: 52rpx;
+  height: 52rpx;
+  line-height: 48rpx;
+  text-align: center;
+  font-size: 34rpx;
+  color: #ff6b35;
+  background: #fff3ed;
+  border: 1rpx solid #ffd4c2;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.qty-btn-add {
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff6b35, #ff8c42);
+  border-color: #ff6b35;
+}
+
+.qty-btn-disabled {
+  color: #cbd5e1;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.qty-value {
+  min-width: 64rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.summary-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 28rpx;
+  background: #ffffff;
+  border-top: 1rpx solid #eef2f6;
+  box-shadow: 0 -8rpx 24rpx rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
+}
+
+.summary-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.summary-count {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.summary-total {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #ff6b35;
+  margin-top: 4rpx;
+}
+
+.checkout-btn {
+  margin: 0;
+  padding: 0 44rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff6b35, #ff8c42);
+  border-radius: 38rpx;
+  flex-shrink: 0;
+  box-shadow: 0 8rpx 18rpx rgba(255, 107, 53, 0.28);
+}
+
+.checkout-btn::after {
+  border: none;
+}
+
+.checkout-btn-disabled {
+  background: #cbd5e1;
+  box-shadow: none;
+}
+
+.state.closed {
+  padding: 80rpx 24rpx;
+}
+
+.closed-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #d97706;
+}
+
+.closed-tip {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #64748b;
+}
+
+.soldout-label {
+  display: inline-block;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #d97706;
+  background: #fffbeb;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+}
+
+.shop-state {
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+}
+
+.shop-state-open {
+  color: #059669;
+  background: #ecfdf5;
+}
+
+.shop-state-closed {
+  color: #d97706;
+  background: #fffbeb;
+}

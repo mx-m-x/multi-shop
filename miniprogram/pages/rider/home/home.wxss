@@ -1,0 +1,199 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #f5f5f5;
+  box-sizing: border-box;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #222222;
+  margin: 8rpx 0 20rpx;
+}
+
+.state {
+  padding: 32rpx 24rpx;
+  font-size: 28rpx;
+  color: #666666;
+  text-align: center;
+}
+
+.error {
+  color: #d93026;
+}
+
+.task-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.task-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
+.shop-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.task-count {
+  font-size: 26rpx;
+  color: #666666;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.task-line {
+  font-size: 26rpx;
+  color: #666666;
+  margin-top: 8rpx;
+  word-break: break-all;
+}
+
+.status-line {
+  color: #d93026;
+  font-weight: 600;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 18rpx;
+}
+
+.act-btn {
+  margin: 0;
+  padding: 0 28rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #ffffff;
+  background: #222222;
+  border-radius: 30rpx;
+}
+
+.act-btn::after {
+  border: none;
+}
+
+.act-btn-disabled {
+  background: #999999;
+  color: #ffffff;
+}
+
+.task-hint {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 上报异常：与取餐/送达区分开，避免误以为是主操作 */
+.act-btn-issue {
+  background: #ffffff;
+  color: #c76a00;
+  border: 1rpx solid #f0c48a;
+}
+
+/* 已上报异常提示：只提示状态，不提供跳过配送的入口 */
+.issue-hint {
+  margin-top: 14rpx;
+  background: #fff8ec;
+  border-radius: 10rpx;
+  padding: 14rpx 16rpx;
+}
+
+.issue-hint-title {
+  font-size: 25rpx;
+  color: #c76a00;
+  font-weight: 500;
+}
+
+.issue-hint-sub {
+  font-size: 23rpx;
+  color: #a9762f;
+  margin-top: 6rpx;
+}
+
+/* 当前配送进度条：只展示单数与上限 */
+.limit-bar {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.limit-bar-full {
+  background: #fff4e0;
+}
+
+.limit-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.limit-tip {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 配送记录入口 */
+.entry-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 26rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.entry-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.entry-arrow {
+  font-size: 40rpx;
+  color: #cccccc;
+  line-height: 1;
+}
+
+/* 接单资格暂停提示条 */
+.suspend-bar {
+  margin-bottom: 16rpx;
+  padding: 24rpx;
+  background: #fff7e6;
+  border-left: 8rpx solid #f0a020;
+  border-radius: 16rpx;
+}
+
+.suspend-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #8a5a00;
+}
+
+.suspend-tip {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8a5a00;
+  line-height: 1.6;
+}
+
+/* 本单骑手配送费 */
+.fee-line {
+  color: #8a5a00;
+}

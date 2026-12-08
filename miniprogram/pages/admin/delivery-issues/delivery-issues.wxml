@@ -1,0 +1,105 @@
+<view class="page">
+  <view class="header">
+    <view class="header-title">配送异常</view>
+    <view class="header-sub">人工处理记录：不自动取消订单、不自动退款、不自动改派骑手</view>
+  </view>
+
+  <view class="tabs">
+    <view
+      class="tab {{statusIndex === index ? 'tab-active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="value"
+      data-index="{{index}}"
+      bindtap="onTabChange"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="filters">
+    <picker mode="selector" range="{{typeOptions}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="filter-picker">{{typeOptions[typeIndex].label}} ▾</view>
+    </picker>
+
+    <input
+      class="filter-input"
+      type="text"
+      value="{{dateFrom}}"
+      placeholder="开始日期 2026-01-01"
+      bindinput="onDateFromInput"
+    />
+    <input
+      class="filter-input"
+      type="text"
+      value="{{dateTo}}"
+      placeholder="结束日期 2026-12-31"
+      bindinput="onDateToInput"
+    />
+
+    <view class="filter-actions">
+      <button class="filter-btn" size="mini" bindtap="applyDateFilter">按时间筛选</button>
+      <button class="filter-btn filter-btn-plain" size="mini" bindtap="resetFilters">重置</button>
+    </view>
+  </view>
+
+  <view class="summary" wx:if="{{!loading}}">共 {{total}} 条</view>
+
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">{{errorMessage}}</view>
+
+  <view wx:elif="{{list.length === 0}}" class="state">暂无配送异常</view>
+
+  <block wx:else>
+    <view class="card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+      <view class="card-head">
+        <view class="card-name">{{item.issue_type_text}}</view>
+        <view class="status-tag status-{{item.status}}">{{item.status_text}}</view>
+      </view>
+
+      <view class="card-line">订单号：{{item.order_no || '—'}}　店铺：{{item.shop_name || '—'}}</view>
+      <view class="card-line">骑手：{{item.rider_display_name || '—'}}</view>
+      <view class="card-line">订单当前状态：{{item.order_status_text || '—'}}</view>
+      <view class="card-line" wx:if="{{item.description}}">说明：{{item.description}}</view>
+      <view class="card-line">上报时间：{{item.createdText}}</view>
+
+      <!-- 详情面板：点开才请求，脱敏展示，不出现自动处置按钮 -->
+      <view class="detail" wx:if="{{detailId === item.id}}">
+        <view wx:if="{{detailLoading}}" class="state">加载详情…</view>
+
+        <block wx:elif="{{detail}}">
+          <view class="detail-line">顾客手机号：{{detail.customer_phone_masked || '—'}}</view>
+          <view class="detail-line">配送地址：{{detail.delivery_address_masked || '—'}}</view>
+          <view class="detail-line" wx:if="{{detail.admin_note}}">处理结果：{{detail.admin_note}}</view>
+          <view class="detail-line" wx:if="{{detail.processedText}}">接手时间：{{detail.processedText}}（{{detail.processed_by_name || '管理员'}}）</view>
+          <view class="detail-line" wx:if="{{detail.resolvedText}}">完成时间：{{detail.resolvedText}}（{{detail.resolved_by_name || '管理员'}}）</view>
+
+          <view class="detail-actions">
+            <button
+              wx:if="{{detail.canMarkProcessing}}"
+              class="act-btn act-btn-plain"
+              size="mini"
+              disabled="{{acting}}"
+              data-id="{{item.id}}"
+              catchtap="markProcessing"
+            >标记处理中</button>
+
+            <button
+              wx:if="{{detail.canResolve}}"
+              class="act-btn"
+              size="mini"
+              disabled="{{acting}}"
+              data-id="{{item.id}}"
+              catchtap="resolveIssue"
+            >处理完成</button>
+
+            <view wx:if="{{!detail.canResolve}}" class="detail-done">已处理完成，不可重复处理</view>
+          </view>
+
+          <view class="detail-note">本页只记录人工处理结果，不会自动退款、改派或修改订单状态。</view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:if="{{loadingMore}}" class="state">加载更多…</view>
+    <view wx:elif="{{!hasMore}}" class="state">没有更多了</view>
+  </block>
+</view>

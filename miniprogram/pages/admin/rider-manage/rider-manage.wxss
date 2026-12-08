@@ -1,0 +1,206 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #f5f5f5;
+  box-sizing: border-box;
+}
+
+.tabs {
+  display: flex;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+  color: #666666;
+  border-radius: 12rpx;
+}
+
+.tab-active {
+  color: #ffffff;
+  background: #222222;
+  font-weight: 600;
+}
+
+.state {
+  padding: 60rpx 24rpx;
+  font-size: 28rpx;
+  color: #666666;
+  text-align: center;
+}
+
+.error {
+  color: #d93026;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #222222;
+  word-break: break-all;
+}
+
+.card-status {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+}
+
+.status-pending {
+  color: #b06b00;
+  background: #fff4e0;
+}
+
+.status-approved {
+  color: #1a7f37;
+  background: #e7f6ec;
+}
+
+.status-rejected {
+  color: #d93026;
+  background: #fdecea;
+}
+
+.card-line {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #666666;
+  word-break: break-all;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20rpx;
+}
+
+.ghost-btn {
+  margin: 0 16rpx 0 0;
+  padding: 0 28rpx;
+  height: 64rpx;
+  line-height: 62rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #222222;
+  background: #ffffff;
+  border: 1rpx solid #222222;
+  border-radius: 32rpx;
+}
+
+.ghost-btn::after {
+  border: none;
+}
+
+.primary-btn {
+  margin: 0;
+  padding: 0 32rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #ffffff;
+  background: #222222;
+  border-radius: 32rpx;
+}
+
+.primary-btn::after {
+  border: none;
+}
+
+.reject-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-end;
+}
+
+.reject-panel {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 28rpx 24rpx 40rpx;
+  box-sizing: border-box;
+}
+
+.reject-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+  margin-bottom: 16rpx;
+}
+
+.reject-input {
+  width: 100%;
+  height: 160rpx;
+  padding: 16rpx;
+  background: #f7f7f7;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #222222;
+  box-sizing: border-box;
+}
+
+.reject-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24rpx;
+}
+
+/* 骑手管理页补充：暂停状态色、危险按钮、加载更多 */
+.status-suspended {
+  color: #6b6b6b;
+  background: #eeeeee;
+}
+
+.card-line.dim {
+  color: #999999;
+  font-size: 24rpx;
+}
+
+.card-hint {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.ghost-btn.danger {
+  color: #d93026;
+  border-color: #d93026;
+}
+
+.more-bar {
+  padding: 8rpx 0 24rpx;
+}
+
+.list-end {
+  padding: 16rpx 0 32rpx;
+  font-size: 24rpx;
+  color: #999999;
+  text-align: center;
+}

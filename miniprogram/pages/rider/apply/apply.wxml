@@ -1,0 +1,73 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">{{errorMessage}}</view>
+
+  <block wx:else>
+    <!-- 审核中 -->
+    <view wx:if="{{status === 'pending'}}" class="card">
+      <view class="card-title">申请审核中</view>
+      <view class="card-line" wx:if="{{application && application.phone}}">联系手机号：{{application.phone}}</view>
+      <view class="card-line" wx:if="{{application && application.display_name}}">称呼：{{application.display_name}}</view>
+      <view class="card-tip">管理员通过后你才能接取配送订单，请耐心等待；审核中不能重复提交。</view>
+    </view>
+
+    <!-- 已通过 -->
+    <view wx:elif="{{status === 'approved'}}" class="card">
+      <view class="card-title">已通过审核</view>
+      <view class="card-line" wx:if="{{application && application.phone}}">联系手机号：{{application.phone}}</view>
+      <view class="card-tip">你现在可以查看待接订单并抢单配送。</view>
+      <button class="primary-btn" bindtap="goToRiderHome">进入骑手工作页</button>
+    </view>
+
+    <!-- 已暂停 -->
+    <view wx:elif="{{status === 'suspended'}}" class="card suspend-card">
+      <view class="card-title">接单资格已暂停</view>
+      <view class="card-line">暂停期间不能接新订单，但仍需完成手上已有的配送。</view>
+      <view class="card-tip">暂停是管理员操作，不能通过重新提交申请恢复；如需恢复请联系管理员。</view>
+      <button class="primary-btn" bindtap="goToRiderHome">去处理已有配送</button>
+    </view>
+
+    <!-- 未申请 / 被驳回：显示表单 -->
+    <block wx:else>
+      <view wx:if="{{status === 'rejected'}}" class="card reject-card">
+        <view class="card-title">上次申请未通过</view>
+        <view class="card-line" wx:if="{{rejectReason}}">驳回原因：{{rejectReason}}</view>
+        <view class="card-tip">可以修改下面的信息后重新提交申请</view>
+      </view>
+
+      <view class="card">
+        <view class="card-title">{{status === 'rejected' ? '重新提交申请' : '申请成为骑手'}}</view>
+
+        <view class="form-label">联系手机号</view>
+        <input
+          class="form-input"
+          type="number"
+          maxlength="11"
+          placeholder="请输入 11 位手机号"
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+        />
+
+        <view class="form-label">称呼 / 姓名（选填）</view>
+        <input
+          class="form-input"
+          type="text"
+          maxlength="20"
+          placeholder="方便管理员联系你，最多 20 个字"
+          value="{{displayName}}"
+          bindinput="onDisplayNameInput"
+        />
+
+        <view class="card-tip">提交后需要管理员审核，审核通过后才能接取配送订单。本页只收集手机号与称呼，不会要求上传证件。</view>
+
+        <button
+          class="primary-btn"
+          loading="{{submitting}}"
+          disabled="{{submitting}}"
+          bindtap="submit"
+        >{{submitting ? '提交中…' : '提交申请'}}</button>
+      </view>
+    </block>
+  </block>
+</view>

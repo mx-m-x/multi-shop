@@ -1,0 +1,142 @@
+.page {
+  padding: 24rpx 24rpx 48rpx;
+  background: #f6f7f9;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.header {
+  margin-bottom: 20rpx;
+}
+
+.header-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.header-sub {
+  font-size: 24rpx;
+  color: #888888;
+  margin-top: 8rpx;
+  line-height: 1.5;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 14rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+  margin-bottom: 16rpx;
+}
+
+.field {
+  margin-bottom: 14rpx;
+}
+
+.field-label {
+  font-size: 24rpx;
+  color: #666666;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.field-input {
+  border: 1rpx solid #e5e6eb;
+  border-radius: 10rpx;
+  padding: 16rpx 18rpx;
+  font-size: 26rpx;
+  color: #222222;
+}
+
+.primary-btn {
+  margin-top: 18rpx;
+  background: #2f6bff;
+  color: #ffffff;
+  font-size: 28rpx;
+  border-radius: 12rpx;
+}
+
+.plain-btn {
+  background: #f0f1f5;
+  color: #444444;
+  font-size: 24rpx;
+  border-radius: 8rpx;
+}
+
+.state {
+  text-align: center;
+  color: #999999;
+  font-size: 26rpx;
+  padding: 30rpx 0;
+}
+
+.state.error {
+  color: #d93026;
+}
+
+.shop {
+  border-top: 1rpx solid #f0f1f5;
+  padding: 18rpx 0;
+}
+
+.shop:first-child {
+  border-top: none;
+}
+
+.shop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.shop-name {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.status-tag {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+}
+
+.status-online {
+  background: #e9f7ee;
+  color: #1a7f37;
+}
+
+.status-offline {
+  background: #f0f1f5;
+  color: #888888;
+}
+
+.shop-line {
+  font-size: 24rpx;
+  color: #666666;
+  line-height: 1.7;
+}
+
+.shop-actions {
+  margin-top: 10rpx;
+}
+
+.bind-panel {
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx dashed #e5e6eb;
+}
+
+.bind-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 12rpx;
+}

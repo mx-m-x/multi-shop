@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/role/index",
+    "pages/auth/login/login",
+    "pages/auth/register/register",
+    "pages/index/index",
+    "pages/admin/shop-add/shop-add",
+    "pages/admin/merchant-review/merchant-review",
+    "pages/admin/rider-manage/rider-manage",
+    "pages/admin/shop-fee/shop-fee",
+    "pages/admin/system/system",
+    "pages/admin/system-users/system-users",
+    "pages/admin/system-audit/system-audit",
+    "pages/admin/system-order/system-order",
+    "pages/admin/delivery-issues/delivery-issues",
+    "pages/profile/profile",
+    "pages/admin/shop-manage/shop-manage",
+    "pages/rider/issues/issues",
+    "pages/merchant/apply/apply",
+    "pages/merchant/home/home",
+    "pages/merchant/product-list/product-list",
+    "pages/merchant/product-add/product-add",
+    "pages/merchant/order-list/order-list",
+    "pages/merchant/order-detail/order-detail",
+    "pages/shop/detail/detail",
+    "pages/order/confirm/confirm",
+    "pages/order/list/list",
+    "pages/order/detail/detail",
+    "pages/rider/apply/apply",
+    "pages/rider/home/home",
+    "pages/rider/history/history"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "校园外卖平台",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

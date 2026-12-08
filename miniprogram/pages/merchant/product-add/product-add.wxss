@@ -1,0 +1,132 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #f5f5f5;
+  box-sizing: border-box;
+}
+
+.form {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 4rpx 24rpx;
+}
+
+.field {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eeeeee;
+}
+
+.field-last {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #222222;
+  margin-bottom: 10rpx;
+}
+
+.required {
+  color: #d93026;
+  margin-left: 4rpx;
+}
+
+.input {
+  font-size: 28rpx;
+  color: #222222;
+  height: 64rpx;
+  line-height: 64rpx;
+}
+
+.submit-btn {
+  margin-top: 32rpx;
+  background: #222222;
+  color: #ffffff;
+  font-size: 30rpx;
+  border-radius: 12rpx;
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.submit-btn-disabled {
+  background: #999999;
+  color: #ffffff;
+}
+
+/* 图片选择与预览 */
+.pick-btn {
+  margin: 0;
+  height: 120rpx;
+  line-height: 120rpx;
+  font-size: 28rpx;
+  color: #666666;
+  background: #f7f7f7;
+  border: 1rpx dashed #cccccc;
+  border-radius: 12rpx;
+}
+
+.pick-btn::after {
+  border: none;
+}
+
+.image-box {
+  display: flex;
+  align-items: center;
+}
+
+.image-preview {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 12rpx;
+  background: #f2f2f2;
+  flex-shrink: 0;
+}
+
+.image-actions {
+  display: flex;
+  flex-direction: column;
+  margin-left: 20rpx;
+}
+
+.mini-btn {
+  margin: 0 0 12rpx;
+  padding: 0 24rpx;
+  height: 60rpx;
+  line-height: 58rpx;
+  font-size: 24rpx;
+  color: #222222;
+  background: #ffffff;
+  border: 1rpx solid #222222;
+  border-radius: 30rpx;
+}
+
+.mini-btn::after {
+  border: none;
+}
+
+.hint {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 上下架状态切换行 */
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f7f7f7;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+}
+
+.status-text {
+  font-size: 26rpx;
+  color: #222222;
+  flex: 1;
+  min-width: 0;
+  margin-right: 16rpx;
+}

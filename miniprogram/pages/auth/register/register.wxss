@@ -1,0 +1,70 @@
+.page {
+  min-height: 100vh;
+  padding: 48rpx 28rpx;
+  background: #f6f7fb;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.subtitle {
+  margin-top: 12rpx;
+  margin-bottom: 36rpx;
+  font-size: 24rpx;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.form {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 8rpx 28rpx;
+  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.05);
+}
+
+.field {
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.field-last {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 10rpx;
+}
+
+.input {
+  font-size: 28rpx;
+  color: #1e293b;
+  height: 68rpx;
+  line-height: 68rpx;
+}
+
+.submit-btn {
+  margin-top: 36rpx;
+  background: linear-gradient(135deg, #ff6b35, #ff8c42);
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
+  box-shadow: 0 10rpx 22rpx rgba(255, 107, 53, 0.28);
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.submit-btn-disabled {
+  background: #cbd5e1;
+  color: #ffffff;
+  box-shadow: none;
+}

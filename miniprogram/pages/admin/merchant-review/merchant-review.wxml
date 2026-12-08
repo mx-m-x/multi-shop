@@ -1,0 +1,73 @@
+<view class="page">
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="value"
+      class="tab {{status === item.value ? 'tab-active' : ''}}"
+      data-status="{{item.value}}"
+      bindtap="switchTab"
+    >{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">{{errorMessage}}</view>
+
+  <view wx:elif="{{list.length === 0}}" class="state">暂无{{status === 'pending' ? '待审核' : ''}}申请</view>
+
+  <block wx:else>
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="card-head">
+        <view class="card-name">{{item.name}}</view>
+        <view class="card-status status-{{item.status}}">
+          {{item.status === 'pending' ? '待审核' : (item.status === 'approved' ? '已通过' : '已驳回')}}
+        </view>
+      </view>
+
+      <view class="card-line">申请账号：{{item.username || item.nickname}}</view>
+      <view class="card-line">用户 ID：{{item.user_id}} · 申请 ID：{{item.id}}</view>
+      <view class="card-line" wx:if="{{item.status === 'rejected' && item.reject_reason}}">驳回原因：{{item.reject_reason}}</view>
+
+      <view class="card-actions" wx:if="{{item.status === 'pending'}}">
+        <button
+          class="ghost-btn"
+          data-id="{{item.id}}"
+          bindtap="openRejectPanel"
+          disabled="{{actingId === item.id}}"
+        >驳回</button>
+
+        <button
+          class="primary-btn"
+          data-id="{{item.id}}"
+          bindtap="approve"
+          loading="{{actingId === item.id}}"
+          disabled="{{actingId === item.id}}"
+        >通过</button>
+      </view>
+    </view>
+  </block>
+
+  <view class="reject-mask" wx:if="{{showRejectPanel}}">
+    <view class="reject-panel">
+      <view class="reject-title">驳回申请（ID {{rejectId}}）</view>
+
+      <textarea
+        class="reject-input"
+        maxlength="255"
+        placeholder="请填写驳回原因，商家会看到这段说明"
+        value="{{rejectReason}}"
+        bindinput="onRejectReasonInput"
+      />
+
+      <view class="reject-actions">
+        <button class="ghost-btn" bindtap="cancelReject">取消</button>
+        <button
+          class="primary-btn"
+          loading="{{actingId === rejectId && actingId !== 0}}"
+          disabled="{{actingId !== 0}}"
+          bindtap="submitReject"
+        >确认驳回</button>
+      </view>
+    </view>
+  </view>
+</view>

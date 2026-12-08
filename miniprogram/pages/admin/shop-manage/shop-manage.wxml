@@ -1,0 +1,103 @@
+<view class="page">
+  <view class="header">
+    <view class="header-title">店铺管理</view>
+    <view class="header-sub">开店与绑定商家（仅系统所有者）。金额按「元」填写，提交时自动换算成分。</view>
+  </view>
+
+  <!-- 开店表单 -->
+  <view class="card">
+    <view class="card-title">新开店铺</view>
+
+    <view class="field">
+      <text class="field-label">店铺名称</text>
+      <input class="field-input" value="{{form.name}}" data-field="name" bindinput="onFieldInput" placeholder="必填" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">店铺地址</text>
+      <input class="field-input" value="{{form.address}}" data-field="address" bindinput="onFieldInput" placeholder="选填" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">联系电话</text>
+      <input class="field-input" value="{{form.contactPhone}}" data-field="contactPhone" bindinput="onFieldInput" placeholder="选填" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">营业开始</text>
+      <input class="field-input" value="{{form.openTime}}" data-field="openTime" bindinput="onFieldInput" placeholder="09:00（选填，需与结束时间同时填）" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">营业结束</text>
+      <input class="field-input" value="{{form.closeTime}}" data-field="closeTime" bindinput="onFieldInput" placeholder="22:00" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">包装费(元)</text>
+      <input class="field-input" type="digit" value="{{form.packagingFeeYuan}}" data-field="packagingFeeYuan" bindinput="onFieldInput" placeholder="0.00" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">配送费(元)</text>
+      <input class="field-input" type="digit" value="{{form.deliveryFeeYuan}}" data-field="deliveryFeeYuan" bindinput="onFieldInput" placeholder="0.00" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">抽佣(%)</text>
+      <input class="field-input" type="digit" value="{{form.commissionPercent}}" data-field="commissionPercent" bindinput="onFieldInput" placeholder="例如 12 表示 12%" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">骑手费(元)</text>
+      <input class="field-input" type="digit" value="{{form.riderFeeYuan}}" data-field="riderFeeYuan" bindinput="onFieldInput" placeholder="0.00" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">商家手机号</text>
+      <input class="field-input" value="{{form.phone}}" data-field="phone" bindinput="onFieldInput" placeholder="必填：对方需先在个人资料登记" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">商家名称</text>
+      <input class="field-input" value="{{form.merchantName}}" data-field="merchantName" bindinput="onFieldInput" placeholder="选填，默认用账号昵称" />
+    </view>
+
+    <button class="primary-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submitCreate">创建店铺并绑定</button>
+  </view>
+
+  <!-- 店铺列表 -->
+  <view class="card">
+    <view class="card-title">全部店铺</view>
+
+    <view wx:if="{{loading}}" class="state">加载中…</view>
+    <view wx:elif="{{errorMessage}}" class="state error">{{errorMessage}}</view>
+    <view wx:elif="{{shops.length === 0}}" class="state">还没有店铺，用上面的表单开第一家</view>
+
+    <block wx:else>
+      <view class="shop" wx:for="{{shops}}" wx:key="id">
+        <view class="shop-head">
+          <view class="shop-name">{{item.name}}</view>
+          <view class="status-tag {{item.status === 'online' ? 'status-online' : 'status-offline'}}">{{item.status_text}}</view>
+        </view>
+        <view class="shop-line">地址：{{item.address || '未填写'}}</view>
+        <view class="shop-line">营业时间：{{item.hoursText}}</view>
+        <view class="shop-line">绑定商家：{{item.merchantText}}</view>
+        <view class="shop-line" wx:if="{{item.merchant_phone_masked}}">商家手机号：{{item.merchant_phone_masked}}</view>
+        <view class="shop-line">包装费 {{item.packagingFeeText}} 元 · 配送费 {{item.deliveryFeeText}} 元 · 抽佣 {{item.commissionText}}% · 骑手费 {{item.riderFeeText}} 元</view>
+
+        <view class="shop-actions">
+          <button class="plain-btn" size="mini" data-id="{{item.id}}" bindtap="startBind">换绑商家</button>
+        </view>
+
+        <view class="bind-panel" wx:if="{{bindingShopId === item.id}}">
+          <input class="field-input" value="{{bindPhone}}" bindinput="onBindPhoneInput" placeholder="输入新商家手机号" />
+          <view class="bind-actions">
+            <button class="primary-btn" size="mini" loading="{{binding}}" disabled="{{binding}}" data-id="{{item.id}}" bindtap="submitBind">确认绑定</button>
+            <button class="plain-btn" size="mini" bindtap="cancelBind">取消</button>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

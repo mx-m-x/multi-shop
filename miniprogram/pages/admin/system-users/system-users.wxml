@@ -1,0 +1,49 @@
+<view class="page">
+  <view class="header">
+    <view class="header-title">用户管理</view>
+    <view class="header-sub">禁用后该账号的旧登录态立即失效；管理权限来自 RBAC 角色，与 is_admin 字段无关</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">{{errorMessage}}</view>
+
+  <view wx:elif="{{list.length === 0}}" class="state">暂无用户</view>
+
+  <block wx:else>
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="card-head">
+        <view class="card-name">{{item.display_name}}</view>
+        <view class="card-status status-{{item.status}}">{{item.status_text}}</view>
+      </view>
+
+      <view class="card-line">用户 ID：{{item.id}}<text wx:if="{{item.nickname}}"> · 昵称：{{item.nickname}}</text></view>
+      <view class="card-line">
+        能力：商家{{item.merchant_status ? '（' + item.merchant_status + '）' : '无'}} · 骑手{{item.rider_status ? '（' + item.rider_status + '）' : '无'}}
+      </view>
+      <view class="card-line">管理角色：{{item.roles_text}}</view>
+      <view class="card-line">注册时间：{{item.created_at}}</view>
+
+      <view class="card-actions">
+        <button
+          class="ghost-btn"
+          data-id="{{item.id}}"
+          data-status="{{item.status}}"
+          bindtap="toggleStatus"
+          disabled="{{actingId === item.id}}"
+        >{{item.status === 'active' ? '禁用' : '启用'}}</button>
+
+        <button
+          class="primary-btn"
+          data-id="{{item.id}}"
+          data-roles="{{item.roles_param}}"
+          bindtap="toggleAdmin"
+          disabled="{{actingId === item.id}}"
+        >{{item.is_admin_role ? '回收管理员' : '授予管理员'}}</button>
+      </view>
+    </view>
+
+    <view wx:if="{{loadingMore}}" class="state">加载更多…</view>
+    <view wx:elif="{{!hasMore}}" class="state">没有更多了</view>
+  </block>
+</view>

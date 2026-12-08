@@ -1,0 +1,103 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="state">
+    正在加载店铺...
+  </view>
+
+  <view wx:elif="{{closed}}" class="state closed">
+    <view class="closed-title">{{shopOpenText || '店铺休息中'}}</view>
+    <view class="closed-tip">该店铺当前未营业，暂时无法下单{{shopHoursText ? '（营业时间：' + shopHoursText + '）' : ''}}</view>
+  </view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">
+    {{errorMessage}}
+  </view>
+
+  <block wx:else>
+    <view class="shop-card">
+      <image
+        wx:if="{{shop.logoUrl}}"
+        class="shop-logo"
+        src="{{shop.logoUrl}}"
+        mode="aspectFill"
+        binderror="onLogoError"
+      />
+      <image
+        wx:else
+        class="shop-logo shop-logo-default"
+        src="/assets/default-shop.jpg"
+        mode="aspectFill"
+      />
+      <view class="shop-main">
+        <view class="shop-name">
+          <text>{{shop.name}}</text>
+          <text class="shop-state {{shop.is_open ? 'shop-state-open' : 'shop-state-closed'}}">{{shopOpenText}}</text>
+        </view>
+        <view wx:if="{{shopHoursText}}" class="shop-info">营业时间：{{shopHoursText}}</view>
+        <view class="shop-info">地址：{{shop.address || '未填写'}}</view>
+        <view class="shop-info">电话：{{shop.phone || '未填写'}}</view>
+      </view>
+    </view>
+
+    <view class="section-title">在售商品</view>
+
+    <view wx:if="{{products.length === 0}}" class="state">
+      该店铺暂无商品
+    </view>
+
+    <block wx:else>
+      <view
+        class="product-card"
+        wx:for="{{products}}"
+        wx:key="id"
+      >
+        <image
+          wx:if="{{item.imageUrl}}"
+          class="product-img"
+          src="{{item.imageUrl}}"
+          mode="aspectFill"
+          data-index="{{index}}"
+          binderror="onProductImageError"
+        />
+        <image
+          wx:else
+          class="product-img product-img-default"
+          src="/assets/default-dish.jpg"
+          mode="aspectFill"
+        />
+        <view class="product-body">
+          <view class="product-name">{{item.name}}</view>
+          <view class="product-price">¥ {{item.priceYuan}}</view>
+          <view wx:if="{{item.description}}" class="product-desc">{{item.description}}</view>
+
+          <view wx:if="{{item.isSoldOut}}" class="soldout-label">已售罄</view>
+
+          <view class="qty-row" wx:if="{{!item.isSoldOut}}">
+            <view
+              class="qty-btn {{item.quantity > 0 ? '' : 'qty-btn-disabled'}}"
+              data-index="{{index}}"
+              bindtap="decrease"
+            >−</view>
+            <view class="qty-value">{{item.quantity}}</view>
+            <view
+              class="qty-btn qty-btn-add"
+              data-index="{{index}}"
+              bindtap="increase"
+            >+</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view class="summary-bar">
+      <view class="summary-info">
+        <view class="summary-count">已选 {{selectedCount}} 件</view>
+        <view class="summary-total">合计 ¥{{totalYuan}}</view>
+      </view>
+      <button
+        class="checkout-btn {{selectedCount > 0 ? '' : 'checkout-btn-disabled'}}"
+        size="mini"
+        bindtap="goToConfirm"
+      >去结算</button>
+    </view>
+  </block>
+</view>

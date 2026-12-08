@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="title">注册</view>
+  <view class="subtitle">用户名 3~20 位字母、数字或下划线，密码至少 8 位</view>
+
+  <view class="form">
+    <view class="field">
+      <view class="label">用户名</view>
+      <input
+        class="input"
+        value="{{username}}"
+        maxlength="20"
+        placeholder="请输入用户名"
+        bindinput="onUsernameInput"
+      />
+    </view>
+
+    <view class="field">
+      <view class="label">密码</view>
+      <input
+        class="input"
+        value="{{password}}"
+        maxlength="72"
+        password="{{true}}"
+        placeholder="至少 8 位"
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <view class="field field-last">
+      <view class="label">确认密码</view>
+      <input
+        class="input"
+        value="{{confirmPassword}}"
+        maxlength="72"
+        password="{{true}}"
+        placeholder="请再次输入密码"
+        bindinput="onConfirmPasswordInput"
+      />
+    </view>
+  </view>
+
+  <button
+    class="submit-btn {{submitting ? 'submit-btn-disabled' : ''}}"
+    loading="{{submitting}}"
+    disabled="{{submitting}}"
+    bindtap="submit"
+  >{{submitting ? '注册中...' : '注册'}}</button>
+</view>

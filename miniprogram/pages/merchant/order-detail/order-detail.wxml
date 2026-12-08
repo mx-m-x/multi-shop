@@ -1,0 +1,196 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="state">
+    正在加载订单...
+  </view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">
+    {{errorMessage}}
+  </view>
+
+  <block wx:else>
+    <view class="card">
+      <view class="row">
+        <text class="row-label">订单状态</text>
+        <text class="row-value status">{{order.statusText}}</text>
+      </view>
+      <view class="row">
+        <text class="row-label">店铺</text>
+        <text class="row-value">{{order.shop_name}}</text>
+      </view>
+      <view class="row">
+        <text class="row-label">订单编号</text>
+        <text class="row-value">{{order.order_no}}</text>
+      </view>
+      <view class="row">
+        <text class="row-label">下单时间</text>
+        <text class="row-value">{{order.createdAtText}}</text>
+      </view>
+      <view class="row">
+        <text class="row-label">订单总额</text>
+        <text class="row-value total">{{order.totalYuan}} 元</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">配送信息</view>
+      <view class="row">
+        <text class="row-label">收货人</text>
+        <text class="row-value">{{order.receiver_name}}</text>
+      </view>
+      <view class="row">
+        <text class="row-label">手机号</text>
+        <text class="row-value">{{order.receiver_phone}}</text>
+      </view>
+      <view class="row">
+        <text class="row-label">配送地址</text>
+        <text class="row-value">{{order.delivery_address}}</text>
+      </view>
+      <view class="row" wx:if="{{order.remark}}">
+        <text class="row-label">备注</text>
+        <text class="row-value">{{order.remark}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">商品</view>
+      <view class="line" wx:for="{{items}}" wx:key="id">
+        <view class="line-main">
+          <view class="line-name">{{item.product_name}}</view>
+          <view class="line-sub">{{item.unitYuan}} 元 × {{item.quantity}}</view>
+        </view>
+        <view class="line-amount">{{item.subtotalYuan}} 元</view>
+      </view>
+    </view>
+
+    <!-- 顾客取消申请：待审核时商家必须先处理，处理完才能继续制作 -->
+    <view class="card after-sale-card {{hasPendingAfterSale ? 'after-sale-pending' : ''}}" wx:if="{{afterSale}}">
+      <view class="card-title">
+        取消申请{{hasPendingAfterSale ? '（待处理）' : ''}}
+      </view>
+      <view class="row">
+        <text class="row-label">审核状态</text>
+        <text class="row-value">{{afterSaleStatusText}}</text>
+      </view>
+      <view class="row">
+        <text class="row-label">顾客原因</text>
+        <text class="row-value">{{afterSaleReason}}</text>
+      </view>
+      <view class="row" wx:if="{{afterSaleNote}}">
+        <text class="row-label">审核说明</text>
+        <text class="row-value">{{afterSaleNote}}</text>
+      </view>
+
+      <block wx:if="{{hasPendingAfterSale}}">
+        <view class="after-sale-tip">待审核期间不能标记制作完成，骑手也无法接单</view>
+        <button
+          class="danger-btn"
+          loading="{{acting}}"
+          disabled="{{acting}}"
+          bindtap="approveAfterSale"
+        >同意取消并退款</button>
+        <button
+          class="plain-btn"
+          loading="{{acting}}"
+          disabled="{{acting}}"
+          bindtap="rejectAfterSale"
+        >拒绝申请</button>
+      </block>
+    </view>
+
+    <!-- 退款信息：顾客取消或商家拒单产生全额退款记录 -->
+    <view class="card" wx:if="{{refund}}">
+      <view class="card-title">退款信息</view>
+      <view class="row">
+        <text class="row-label">退款金额</text>
+        <text class="row-value">{{refundAmountYuan}} 元</text>
+      </view>
+      <view class="row">
+        <text class="row-label">退款状态</text>
+        <text class="row-value">{{refundStatusText}}</text>
+      </view>
+      <view class="row">
+        <text class="row-label">退款单号</text>
+        <text class="row-value">{{refund.refund_no}}</text>
+      </view>
+      <view class="row" wx:if="{{refund.reason}}">
+        <text class="row-label">原因</text>
+        <text class="row-value">{{refund.reason}}</text>
+      </view>
+      <view class="card-tip" wx:if="{{refundIsSimulated && refund.status === 'success'}}">开发环境模拟退款，不代表真实资金到账</view>
+      <!-- 退款提示按渠道区分（与顾客端口径一致，不宣称「已到账」） -->
+      <view class="refund-tip" wx:if="{{refund.status === 'failed'}}">退款未成功，请联系平台处理</view>
+      <block wx:elif="{{refund.channel === 'wechat'}}">
+        <view class="refund-tip" wx:if="{{refund.status === 'pending'}}">已向微信提交退款，结果以微信到账通知为准</view>
+      </block>
+      <view class="refund-tip" wx:elif="{{refund.channel === 'unavailable'}}">当前未接入真实退款渠道</view>
+    </view>
+
+    <!-- 商家账务：商品金额 + 包装费 − 平台服务费 = 应结（只是账务快照，不是已结算） -->
+    <view class="card" wx:if="{{accounting}}">
+      <view class="card-title">账务明细</view>
+      <view class="row">
+        <text class="row-label">商品金额</text>
+        <text class="row-value">{{accounting.goodsYuan}} 元</text>
+      </view>
+      <view class="row">
+        <text class="row-label">包装费</text>
+        <text class="row-value">{{accounting.packagingYuan}} 元</text>
+      </view>
+      <view class="row">
+        <text class="row-label">平台服务费（抽佣 {{accounting.commissionText}}%）</text>
+        <text class="row-value">-{{accounting.platformFeeYuan}} 元</text>
+      </view>
+      <view class="row">
+        <text class="row-label">商家应结</text>
+        <text class="row-value total">{{accounting.incomeYuan}} 元</text>
+      </view>
+      <view class="card-tip">仅为下单时冻结的账务快照，不代表已结算或可提现</view>
+    </view>
+
+    <button
+      wx:if="{{canReject}}"
+      class="reject-btn {{acting ? 'action-btn-disabled' : ''}}"
+      disabled="{{acting}}"
+      bindtap="openRejectPanel"
+    >拒单并退款</button>
+
+    <button
+      wx:if="{{canAccept}}"
+      class="action-btn {{acting ? 'action-btn-disabled' : ''}}"
+      loading="{{acting}}"
+      disabled="{{acting}}"
+      bindtap="accept"
+    >{{acting ? '处理中...' : '接单并开始制作'}}</button>
+
+    <button
+      wx:if="{{canReady}}"
+      class="action-btn {{acting ? 'action-btn-disabled' : ''}}"
+      loading="{{acting}}"
+      disabled="{{acting}}"
+      bindtap="ready"
+    >{{acting ? '处理中...' : '制作完成，等待骑手接单'}}</button>
+
+    <view class="after-sale-blocked" wx:if="{{hasPendingAfterSale && order.status === 'preparing'}}">
+      顾客已申请取消，请先同意或拒绝该申请，再标记制作完成
+    </view>
+  </block>
+
+  <view class="reject-mask" wx:if="{{showRejectPanel}}">
+    <view class="reject-panel">
+      <view class="reject-title">拒单并全额退款</view>
+
+      <textarea
+        class="reject-input"
+        maxlength="255"
+        placeholder="请填写拒单理由（顾客会看到这段说明）"
+        value="{{rejectReason}}"
+        bindinput="onRejectReasonInput"
+      />
+
+      <view class="reject-actions">
+        <button class="ghost-btn" bindtap="cancelReject">取消</button>
+        <button class="danger-btn" loading="{{acting}}" disabled="{{acting}}" bindtap="submitReject">确认拒单</button>
+      </view>
+    </view>
+  </view>
+</view>

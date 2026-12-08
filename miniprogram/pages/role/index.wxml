@@ -1,0 +1,153 @@
+<view class="page">
+  <view class="brand-banner">
+    <image class="brand-bg" src="/assets/hero-banner.jpg" mode="aspectFill" />
+    <view class="brand-overlay">
+      <view class="brand-title">多商家外卖平台</view>
+      <view class="brand-sub">顾客 · 商家 · 骑手 · 平台治理</view>
+    </view>
+  </view>
+
+  <view class="auth-bar">
+    <view class="auth-main">
+      <block wx:if="{{user}}">
+        <!-- 纯微信登录的账号没有用户名，退回显示昵称 -->
+        <view class="auth-name">当前登录：{{user.username || user.nickname || ('用户' + user.id)}}</view>
+        <view class="auth-sub">用户 ID {{user.id}} · 账号身份 {{user.role}}</view>
+        <view class="auth-sub" wx:if="{{roleText}}">管理角色：{{roleText}}</view>
+        <!-- 管理身份统一走 RBAC（roles / permissions），不再显示 is_admin 这个历史镜像字段 -->
+        <view class="auth-sub" wx:if="{{canReviewMerchant}}">管理员账号</view>
+        <view class="auth-sub wechat-state {{wechatBound ? 'wechat-bound' : 'wechat-unbound'}}">
+          {{wechatBound ? '已绑定微信' : '未绑定微信'}}
+        </view>
+      </block>
+      <block wx:else>
+        <view class="auth-name">未登录</view>
+        <view class="auth-sub">登录后可看到账号信息</view>
+      </block>
+    </view>
+
+    <view class="auth-btn-group" wx:if="{{user}}">
+      <button
+        wx:if="{{!wechatBound}}"
+        class="auth-btn auth-btn-bind"
+        size="mini"
+        loading="{{bindingWechat}}"
+        disabled="{{bindingWechat}}"
+        bindtap="bindWechat"
+      >{{bindingWechat ? '绑定中...' : '绑定当前微信'}}</button>
+
+      <button
+        class="auth-btn"
+        size="mini"
+        loading="{{loggingOut}}"
+        disabled="{{loggingOut}}"
+        bindtap="logout"
+      >退出登录</button>
+    </view>
+
+    <button
+      wx:else
+      class="auth-btn"
+      size="mini"
+      bindtap="goToLogin"
+    >登录/注册</button>
+  </view>
+
+  <view class="title">选择身份</view>
+  <view class="subtitle">商家身份需要账号登录并通过审核后使用</view>
+
+  <button
+    class="role-btn"
+    data-role="customer"
+    bindtap="chooseRole"
+  >
+    <view class="role-name">我是顾客</view>
+    <view class="role-desc">浏览店铺列表</view>
+  </button>
+
+  <button
+    wx:if="{{shopApplyEnabled || isApprovedMerchant}}"
+    class="role-btn"
+    data-role="merchant"
+    bindtap="chooseRole"
+    loading="{{checkingMerchant}}"
+    disabled="{{checkingMerchant}}"
+  >
+    <view class="role-name">{{isApprovedMerchant ? '进入商家中心' : '我是商家'}}</view>
+    <view class="role-desc">{{isApprovedMerchant ? '管理店铺、商品与订单' : '登录并提交商家申请，审核通过后管理店铺'}}</view>
+  </button>
+
+  <button
+    class="role-btn"
+    data-role="rider"
+    bindtap="chooseRole"
+    loading="{{checkingRider}}"
+    disabled="{{checkingRider}}"
+  >
+    <view class="role-name">我是骑手</view>
+    <view class="role-desc">登录后提交骑手申请，审核通过才能接取配送订单</view>
+  </button>
+
+  <button
+    wx:if="{{canReviewMerchant}}"
+    class="role-btn"
+    bindtap="goToAdminReview"
+  >
+    <view class="role-name">商家审核（管理员）</view>
+    <view class="role-desc">审核商家提交的入驻申请</view>
+  </button>
+
+  <button
+    wx:if="{{canManageRider}}"
+    class="role-btn"
+    bindtap="goToRiderManage"
+  >
+    <view class="role-name">骑手管理（管理员）</view>
+    <view class="role-desc">审核骑手申请、暂停或恢复接单资格</view>
+  </button>
+
+  <button
+    wx:if="{{canManageShopFees}}"
+    class="role-btn"
+    bindtap="goToShopFees"
+  >
+    <view class="role-name">平台费用规则（管理员）</view>
+    <view class="role-desc">按店铺设置配送费、抽佣比例与骑手配送费</view>
+  </button>
+
+  <button
+    wx:if="{{canManageIssues}}"
+    class="role-btn"
+    bindtap="goToDeliveryIssues"
+  >
+    <view class="role-name">配送异常处理（管理员）</view>
+    <view class="role-desc">查看骑手上报的异常，标记处理中 / 处理完成（只是人工记录）</view>
+  </button>
+
+  <button
+    wx:if="{{isSuperAdmin}}"
+    class="role-btn role-btn-owner"
+    bindtap="goToSystem"
+  >
+    <view class="role-name">系统管理（系统所有者）</view>
+    <view class="role-desc">数据概览、用户管理、审计日志、订单排查</view>
+  </button>
+
+  <button
+    wx:if="{{isSuperAdmin}}"
+    class="role-btn role-btn-owner"
+    bindtap="goToShopManage"
+  >
+    <view class="role-name">店铺管理（系统所有者）</view>
+    <view class="role-desc">新开店铺、按手机号绑定商家账号</view>
+  </button>
+
+  <button
+    wx:if="{{user}}"
+    class="role-btn"
+    bindtap="goToProfile"
+  >
+    <view class="role-name">个人资料</view>
+    <view class="role-desc">查看账号信息、填写或修改手机号（开店绑定商家时需要）</view>
+  </button>
+</view>

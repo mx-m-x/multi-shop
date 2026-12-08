@@ -1,0 +1,272 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #f5f5f5;
+  box-sizing: border-box;
+}
+
+.state {
+  padding: 40rpx 24rpx;
+  font-size: 28rpx;
+  color: #666666;
+  text-align: center;
+}
+
+.error {
+  color: #d93026;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+  margin-bottom: 12rpx;
+}
+
+.shop-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #222222;
+  margin-bottom: 16rpx;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+
+.row-label {
+  font-size: 26rpx;
+  color: #999999;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+}
+
+.row-value {
+  font-size: 26rpx;
+  color: #222222;
+  text-align: right;
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+}
+
+.status {
+  color: #d93026;
+  font-weight: 600;
+}
+
+.line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14rpx 0;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.line-main {
+  flex: 1;
+  min-width: 0;
+  margin-right: 16rpx;
+}
+
+.line-name {
+  font-size: 28rpx;
+  color: #222222;
+}
+
+.line-sub {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 6rpx;
+}
+
+.line-amount {
+  font-size: 28rpx;
+  color: #222222;
+  flex-shrink: 0;
+}
+
+.total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.total-label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.total-amount {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #d93026;
+}
+
+.pay-hint {
+  padding: 0 8rpx 16rpx;
+  font-size: 24rpx;
+  color: #999999;
+  text-align: center;
+}
+
+.pay-btn {
+  background: #222222;
+  color: #ffffff;
+  font-size: 30rpx;
+  border-radius: 12rpx;
+}
+
+.pay-btn::after {
+  border: none;
+}
+
+.pay-btn-disabled {
+  background: #999999;
+  color: #ffffff;
+}
+
+.complete-btn {
+  background: #222222;
+  color: #ffffff;
+  font-size: 30rpx;
+  border-radius: 12rpx;
+}
+
+.complete-btn::after {
+  border: none;
+}
+
+.complete-btn-disabled {
+  background: #999999;
+  color: #ffffff;
+}
+
+/* 商品图片快照：没有图片或加载失败时整块不渲染 */
+.line-img {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 10rpx;
+  background: #f2f2f2;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+/* 取消订单按钮：次要操作，用描边样式与支付按钮区分 */
+.cancel-btn {
+  margin: 20rpx 0 0;
+  height: 84rpx;
+  line-height: 82rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #d93026;
+  background: #ffffff;
+  border: 1rpx solid #d93026;
+  border-radius: 42rpx;
+}
+
+.cancel-btn::after {
+  border: none;
+}
+
+.cancel-btn-disabled {
+  opacity: 0.6;
+}
+
+/* 支付倒计时与状态时间线（延续现有卡片风格，不改字号） */
+.countdown {
+  color: #d93026;
+  font-weight: 600;
+}
+
+.expire-hint {
+  margin-top: 12rpx;
+  padding: 12rpx 16rpx;
+  background: #fdecea;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: #d93026;
+  line-height: 1.5;
+}
+
+/* 配送异常通用提示：只说明「平台正在处理」，不暴露任何内部信息 */
+.issue-hint {
+  margin-bottom: 20rpx;
+  padding: 18rpx 20rpx;
+  background: #fff8ec;
+  border-radius: 12rpx;
+  font-size: 25rpx;
+  color: #c76a00;
+  line-height: 1.5;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 12rpx 0;
+}
+
+.timeline-dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin: 12rpx 16rpx 0 0;
+  border-radius: 50%;
+  background: #222222;
+  flex-shrink: 0;
+}
+
+.timeline-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.timeline-status {
+  font-size: 26rpx;
+  color: #222222;
+}
+
+.timeline-sub {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #999999;
+  word-break: break-all;
+}
+
+/* 费用明细行 */
+.fee-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10rpx 0;
+}
+
+.fee-label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.fee-value {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+/* 退款说明：明确区分「模拟退款」与真实到账 */
+.refund-tip {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #8a5a00;
+  line-height: 1.6;
+}

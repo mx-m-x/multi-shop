@@ -1,0 +1,91 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #f5f5f5;
+  box-sizing: border-box;
+}
+
+.header {
+  margin-bottom: 20rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.subtitle {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.state {
+  padding: 60rpx 24rpx;
+  font-size: 28rpx;
+  color: #666666;
+  text-align: center;
+}
+
+.error {
+  color: #d93026;
+}
+
+.record-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.record-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shop-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.record-count {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.record-line {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #666666;
+  word-break: break-all;
+}
+
+.record-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14rpx;
+}
+
+.record-total {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.more-hint {
+  color: #666666;
+}
+
+.more-end {
+  color: #bbbbbb;
+}
+
+/* 本单骑手配送费（账务快照，不是钱包余额） */
+.record-fee {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #8a5a00;
+}

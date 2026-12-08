@@ -1,0 +1,148 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #f5f5f5;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.add-btn {
+  margin: 0;
+  padding: 0 24rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #ffffff;
+  background: #222222;
+  border-radius: 28rpx;
+}
+
+.add-btn::after {
+  border: none;
+}
+
+.state {
+  padding: 40rpx 24rpx;
+  font-size: 28rpx;
+  color: #666666;
+  text-align: center;
+}
+
+.error {
+  color: #d93026;
+}
+
+.shop-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.shop-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.shop-info {
+  font-size: 26rpx;
+  color: #666666;
+  margin-top: 10rpx;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18rpx;
+}
+
+.manage-btn {
+  margin: 0;
+  padding: 0 24rpx;
+  height: 56rpx;
+  line-height: 54rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #222222;
+  background: #ffffff;
+  border: 1rpx solid #222222;
+  border-radius: 28rpx;
+}
+
+.manage-btn::after {
+  border: none;
+}
+
+.entry-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 26rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.entry-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.entry-arrow {
+  font-size: 40rpx;
+  color: #cccccc;
+  line-height: 1;
+}
+
+/* 店铺头像 */
+.shop-head {
+  display: flex;
+  align-items: center;
+}
+
+.shop-logo {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 16rpx;
+  background: #f2f2f2;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+/* 店铺营业状态标识 */
+.shop-status {
+  font-size: 24rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 16rpx;
+}
+
+.shop-status-online {
+  color: #1a7f37;
+  background: #e7f6ec;
+}
+
+.shop-status-offline {
+  color: #b06b00;
+  background: #fff4e0;
+}
+
+/* 多个操作按钮并排 */
+.card-actions {
+  flex-wrap: wrap;
+  gap: 16rpx;
+}

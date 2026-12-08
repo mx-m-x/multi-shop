@@ -1,0 +1,61 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">{{errorMessage}}</view>
+
+  <block wx:else>
+    <!-- 已通过：优先判断，避免「开关关闭」把已经是商家的账号挡在门外（第 27 轮修复项 1） -->
+    <view wx:if="{{application && application.status === 'approved'}}" class="card">
+      <view class="card-title">审核已通过</view>
+      <view class="card-line">商家名称：{{application.name}}</view>
+      <view class="card-tip">你现在可以使用商家中心管理店铺和订单</view>
+      <button class="primary-btn" bindtap="goToMerchantHome">进入商家中心</button>
+    </view>
+
+    <!-- 审核中 -->
+    <view wx:elif="{{application && application.status === 'pending'}}" class="card">
+      <view class="card-title">申请审核中</view>
+      <view class="card-line">商家名称：{{application.name}}</view>
+      <view class="card-tip">管理员通过审核后即可使用商家功能，请耐心等待</view>
+    </view>
+
+    <!-- 自助入驻开关关闭且不是已通过商家：只给提示，不显示表单 -->
+    <view wx:elif="{{configLoaded && !shopApplyEnabled}}" class="card">
+      <view class="card-title">暂未开放申请</view>
+      <view class="card-line">平台当前未开放商家自助入驻。</view>
+      <view class="card-tip">如需合作开店，请联系平台运营，由平台在后台为你开通店铺。</view>
+    </view>
+
+    <!-- 未申请 / 被驳回：显示表单 -->
+    <block wx:else>
+      <view wx:if="{{application && application.status === 'rejected'}}" class="card reject-card">
+        <view class="card-title">上次申请未通过</view>
+        <view class="card-line" wx:if="{{application.reject_reason}}">驳回原因：{{application.reject_reason}}</view>
+        <view class="card-tip">可以修改商家名称后重新提交</view>
+      </view>
+
+      <view class="card">
+        <view class="card-title">{{application && application.status === 'rejected' ? '重新提交申请' : '提交商家入驻申请'}}</view>
+
+        <view class="form-label">商家名称</view>
+        <input
+          class="form-input"
+          type="text"
+          maxlength="50"
+          placeholder="请输入商家名称，最多 50 个字"
+          value="{{name}}"
+          bindinput="onNameInput"
+        />
+
+        <view class="card-tip">提交后需要管理员审核，审核通过才能管理店铺</view>
+
+        <button
+          class="primary-btn"
+          loading="{{submitting}}"
+          disabled="{{submitting}}"
+          bindtap="submit"
+        >{{submitting ? '提交中…' : '提交申请'}}</button>
+      </view>
+    </block>
+  </block>
+</view>

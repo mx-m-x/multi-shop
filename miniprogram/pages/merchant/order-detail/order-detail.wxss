@@ -1,0 +1,228 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #f5f5f5;
+  box-sizing: border-box;
+}
+
+.state {
+  padding: 40rpx 24rpx;
+  font-size: 28rpx;
+  color: #666666;
+  text-align: center;
+}
+
+.error {
+  color: #d93026;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+  margin-bottom: 12rpx;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+
+.row-label {
+  font-size: 26rpx;
+  color: #999999;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+}
+
+.row-value {
+  font-size: 26rpx;
+  color: #222222;
+  text-align: right;
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+}
+
+.status {
+  color: #d93026;
+  font-weight: 600;
+}
+
+.total {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #d93026;
+}
+
+.line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14rpx 0;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.line-main {
+  flex: 1;
+  min-width: 0;
+  margin-right: 16rpx;
+}
+
+.line-name {
+  font-size: 28rpx;
+  color: #222222;
+}
+
+.line-sub {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 6rpx;
+}
+
+.line-amount {
+  font-size: 28rpx;
+  color: #222222;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  background: #222222;
+  color: #ffffff;
+  font-size: 30rpx;
+  border-radius: 12rpx;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.action-btn-disabled {
+  background: #999999;
+  color: #ffffff;
+}
+
+/* 账务明细的说明文字 */
+.card-tip {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #999999;
+  line-height: 1.6;
+}
+
+/* 拒单按钮与面板 */
+.reject-btn {
+  margin-top: 20rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  font-size: 30rpx;
+  color: #d93026;
+  background: #ffffff;
+  border: 1rpx solid #d93026;
+  border-radius: 42rpx;
+}
+
+.reject-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-end;
+}
+
+.reject-panel {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 28rpx 24rpx 40rpx;
+  box-sizing: border-box;
+}
+
+.reject-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.reject-input {
+  margin-top: 16rpx;
+  width: 100%;
+  height: 160rpx;
+  padding: 16rpx;
+  background: #f7f7f7;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  box-sizing: border-box;
+}
+
+.reject-actions {
+  margin-top: 20rpx;
+  display: flex;
+  gap: 20rpx;
+}
+
+.ghost-btn,
+.danger-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  border-radius: 40rpx;
+}
+
+.ghost-btn {
+  color: #666666;
+  background: #f5f5f5;
+}
+
+.danger-btn {
+  color: #ffffff;
+  background: #d93026;
+}
+
+/* 顾客取消申请：待审核时用醒目边框 + 提示，避免商家漏看 */
+.after-sale-card {
+  border: 1rpx solid #f0c48a;
+}
+
+.after-sale-pending {
+  background: #fffaf0;
+}
+
+.after-sale-tip {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #c76a00;
+  background: #fff3e0;
+  border-radius: 10rpx;
+  padding: 12rpx 16rpx;
+}
+
+.after-sale-blocked {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #c76a00;
+  background: #fff8ec;
+  border-radius: 10rpx;
+  padding: 14rpx 16rpx;
+}
+
+.plain-btn {
+  margin-top: 16rpx;
+  background: #f0f1f5;
+  color: #444444;
+  font-size: 28rpx;
+  border-radius: 12rpx;
+}

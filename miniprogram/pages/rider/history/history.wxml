@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="header">
+    <view class="title">配送记录</view>
+    <view class="subtitle">仅显示已完成的订单</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">
+    正在加载记录...
+  </view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">
+    {{errorMessage}}
+  </view>
+
+  <view wx:elif="{{orders.length === 0}}" class="state">
+    暂无配送记录
+  </view>
+
+  <block wx:else>
+    <view class="record-card" wx:for="{{orders}}" wx:key="id">
+      <view class="record-head">
+        <view class="shop-name">{{item.shop_name}}</view>
+        <view class="record-count">共 {{item.item_count}} 件</view>
+      </view>
+      <view class="record-line">订单号：{{item.order_no}}</view>
+      <view class="record-line">配送地址：{{item.delivery_address || '未填写'}}</view>
+      <view class="record-line">完成时间：{{item.completedAtText}}</view>
+      <view class="record-foot">
+        <view class="record-total">合计 {{item.totalYuan}} 元</view>
+        <view class="record-fee">本单配送费 {{item.riderFeeYuan}} 元</view>
+      </view>
+    </view>
+
+    <view wx:if="{{loadingMore}}" class="state">正在加载更多...</view>
+    <view wx:elif="{{hasMore}}" class="state more-hint" bindtap="loadMore">上拉或点击加载更多</view>
+    <view wx:else class="state more-end">共 {{total}} 笔，没有更多了</view>
+  </block>
+</view>

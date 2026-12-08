@@ -1,0 +1,185 @@
+.page {
+  min-height: 100vh;
+  padding: 28rpx 24rpx 48rpx;
+  background: #f6f7fb;
+  box-sizing: border-box;
+}
+
+.brand-banner {
+  position: relative;
+  width: 100%;
+  height: 200rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 12rpx 28rpx rgba(255, 107, 53, 0.2);
+}
+
+.brand-bg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.brand-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(90deg, rgba(180, 48, 12, 0.45) 0%, rgba(180, 48, 12, 0.08) 62%, rgba(0, 0, 0, 0) 100%);
+  box-sizing: border-box;
+}
+
+.brand-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2rpx;
+}
+
+.brand-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.auth-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 26rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.05);
+}
+
+.auth-main {
+  flex: 1;
+  min-width: 0;
+  margin-right: 16rpx;
+}
+
+.auth-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1e293b;
+  word-break: break-all;
+}
+
+.auth-sub {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.auth-btn {
+  margin: 0;
+  padding: 0 26rpx;
+  height: 58rpx;
+  line-height: 56rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #334155;
+  background: #f8fafc;
+  border: 1rpx solid #cbd5e1;
+  border-radius: 30rpx;
+  flex-shrink: 0;
+}
+
+.auth-btn::after {
+  border: none;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.subtitle {
+  margin-top: 8rpx;
+  margin-bottom: 24rpx;
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.role-btn {
+  display: block;
+  width: 100%;
+  margin: 0 0 20rpx;
+  padding: 28rpx 28rpx 28rpx 32rpx;
+  background: #ffffff;
+  border-radius: 22rpx;
+  border-left: 8rpx solid #ff6b35;
+  text-align: left;
+  line-height: 1.4;
+  box-sizing: border-box;
+  box-shadow: 0 6rpx 20rpx rgba(15, 23, 42, 0.04);
+}
+
+.role-btn::after {
+  border: none;
+}
+
+.role-btn-owner {
+  border-left-color: #0f766e;
+  background: linear-gradient(90deg, #f0fdfa 0%, #ffffff 28%);
+}
+
+.role-name {
+  font-size: 31rpx;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.role-desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.auth-btn-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.auth-btn-group .auth-btn {
+  margin-bottom: 12rpx;
+}
+
+.auth-btn-group .auth-btn:last-child {
+  margin-bottom: 0;
+}
+
+.auth-btn-bind {
+  color: #059669;
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.wechat-state {
+  margin-top: 12rpx;
+  display: inline-block;
+  padding: 2rpx 14rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.wechat-bound {
+  color: #059669;
+  background: #ecfdf5;
+}
+
+.wechat-unbound {
+  color: #64748b;
+  background: #f1f5f9;
+}

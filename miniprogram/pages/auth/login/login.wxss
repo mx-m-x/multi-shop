@@ -1,0 +1,124 @@
+.page {
+  min-height: 100vh;
+  padding: 48rpx 28rpx;
+  background: #f6f7fb;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.subtitle {
+  margin-top: 12rpx;
+  margin-bottom: 36rpx;
+  font-size: 26rpx;
+  color: #64748b;
+}
+
+.form {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 8rpx 28rpx;
+  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.05);
+}
+
+.field {
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.field-last {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 10rpx;
+}
+
+.input {
+  font-size: 28rpx;
+  color: #1e293b;
+  height: 68rpx;
+  line-height: 68rpx;
+}
+
+.submit-btn {
+  margin-top: 36rpx;
+  background: linear-gradient(135deg, #ff6b35, #ff8c42);
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
+  box-shadow: 0 10rpx 22rpx rgba(255, 107, 53, 0.28);
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.submit-btn-disabled {
+  background: #cbd5e1;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.link-row {
+  margin-top: 32rpx;
+  text-align: center;
+}
+
+.link-text {
+  font-size: 26rpx;
+  color: #ff6b35;
+  font-weight: 500;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 36rpx 0 24rpx;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1rpx;
+  background: #e2e8f0;
+}
+
+.divider-text {
+  margin: 0 20rpx;
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+.wechat-btn {
+  background: #07c160;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
+  box-shadow: 0 8rpx 20rpx rgba(7, 193, 96, 0.22);
+}
+
+.wechat-btn::after {
+  border: none;
+}
+
+.wechat-btn-disabled {
+  background: #9ad9b5;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.wechat-tip {
+  margin-top: 16rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #94a3b8;
+}

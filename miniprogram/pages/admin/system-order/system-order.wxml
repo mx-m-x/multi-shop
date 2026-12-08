@@ -1,0 +1,98 @@
+<view class="page">
+  <view class="header">
+    <view class="header-title">订单排查</view>
+    <view class="header-sub">只读查看全站订单；每次查询都会写入审计日志，返回内容不含微信身份与联系方式</view>
+  </view>
+
+  <view class="form">
+    <view class="field">
+      <view class="label">订单 ID</view>
+      <input
+        class="input"
+        type="number"
+        value="{{orderId}}"
+        placeholder="例如 123"
+        bindinput="onOrderIdInput"
+      />
+    </view>
+
+    <view class="field field-last">
+      <view class="label">排查原因（可选，建议填写）</view>
+      <input
+        class="input"
+        value="{{reason}}"
+        maxlength="255"
+        placeholder="例如：用户反馈看不到订单状态"
+        bindinput="onReasonInput"
+      />
+    </view>
+  </view>
+
+  <button
+    class="primary-btn search-btn"
+    loading="{{loading}}"
+    disabled="{{loading}}"
+    bindtap="search"
+  >{{loading ? '查询中…' : '查询'}}</button>
+
+  <view wx:if="{{errorMessage}}" class="state error">{{errorMessage}}</view>
+
+  <block wx:if="{{order}}">
+    <view class="card">
+      <view class="card-head">
+        <view class="card-name">{{order.order_no}}</view>
+        <view class="card-status">{{order.status}}</view>
+      </view>
+
+      <view class="card-line">订单 ID：{{order.id}}</view>
+      <view class="card-line">店铺：{{order.shop_name}}（店铺 ID {{order.shop_id}} · 商家 ID {{order.merchant_id}}）</view>
+      <view class="card-line">金额：{{order.total_yuan}} 元</view>
+      <block wx:if="{{fees}}">
+        <view class="card-line">商品金额：{{fees.goodsYuan}} 元</view>
+        <view class="card-line">包装费：{{fees.packagingYuan}} 元 · 配送费：{{fees.deliveryYuan}} 元 · 优惠：{{fees.discountYuan}} 元</view>
+        <view class="card-line">平台服务费：{{fees.platformFeeYuan}} 元（抽佣 {{fees.commissionPercent}}%）</view>
+        <view class="card-line">商家应结：{{fees.merchantIncomeYuan}} 元</view>
+        <view class="card-line">骑手配送费：{{fees.riderFeeYuan}} 元</view>
+        <view class="card-line">费用规则版本：{{fees.version}}</view>
+      </block>
+      <block wx:if="{{refund}}">
+        <view class="card-line">退款单号：{{refund.refund_no}} · {{refund.statusText}}</view>
+        <view class="card-line">退款金额：{{refund.amountYuan}} 元（发起人 {{refund.initiator}}，渠道 {{refund.channelText}}）</view>
+        <view class="card-line" wx:if="{{refund.reason}}">退款原因：{{refund.reason}}</view>
+        <view class="card-line">反向账务：顾客应退 {{refund.reversalCustomerYuan}} / 商家应结冲回 {{refund.reversalMerchantYuan}} / 平台费冲回 {{refund.reversalPlatformYuan}} / 骑手费冲回 {{refund.reversalRiderYuan}}</view>
+        <view class="card-line">骑手配送费是否发生：{{refund.riderFeeIncurred ? '已发生' : '未发生'}}</view>
+      </block>
+      <block wx:if="{{afterSales.length > 0}}">
+        <view class="card-line after-sale-line" wx:for="{{afterSales}}" wx:key="id">
+          取消申请：{{item.statusText}} · 顾客原因：{{item.reason}}<text wx:if="{{item.note}}"> · 商家说明：{{item.note}}</text> · 申请人 {{item.requestedBy}} · 审核人 {{item.reviewedBy}}
+        </view>
+        <view class="card-line">（本站只读：本轮没有管理员强制同意或强制退款）</view>
+      </block>
+      <view class="card-line">顾客：{{order.customer.nickname || order.customer.username || ('用户' + order.customer.id)}}（ID {{order.customer.id}}）</view>
+      <view class="card-line" wx:if="{{order.rider}}">骑手：{{order.rider.nickname || ('用户' + order.rider.id)}}（ID {{order.rider.id}}）</view>
+      <view class="card-line" wx:else>骑手：未接单</view>
+      <view class="card-line" wx:if="{{order.remark}}">备注：{{order.remark}}</view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">时间线</view>
+      <view class="card-line">下单：{{order.created_at}}</view>
+      <view class="card-line">支付：{{order.paid_at || '—'}}</view>
+      <view class="card-line">接单：{{order.accepted_at || '—'}}</view>
+      <view class="card-line">备餐完成：{{order.ready_at || '—'}}</view>
+      <view class="card-line">骑手接单：{{order.rider_accepted_at || '—'}}</view>
+      <view class="card-line">取餐：{{order.picked_up_at || '—'}}</view>
+      <view class="card-line">送达：{{order.delivered_at || '—'}}</view>
+      <view class="card-line">完成：{{order.completed_at || '—'}}</view>
+      <view class="card-line">取消：{{order.cancelled_at || '—'}}</view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">商品明细</view>
+      <view class="item" wx:for="{{items}}" wx:key="index">
+        <view class="item-name">{{item.product_name}}</view>
+        <view class="item-meta">{{item.unit_yuan}} 元 × {{item.quantity}} = {{item.subtotal_yuan}} 元</view>
+      </view>
+    </view>
+  </block>
+</view>

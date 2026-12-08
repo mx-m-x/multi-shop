@@ -1,0 +1,144 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="state">
+    正在加载任务...
+  </view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">
+    {{errorMessage}}
+  </view>
+
+  <block wx:else>
+    <!-- 接单资格被暂停：明确告知不能接新单，但仍要完成已有配送 -->
+    <view class="suspend-bar" wx:if="{{!canAccept}}">
+      <view class="suspend-title">接单资格已暂停</view>
+      <view class="suspend-tip">暂停期间不能接新订单，但下面「我的配送任务」里的单仍需按时送达</view>
+    </view>
+
+    <!-- 顶部只显示当前配送单数与上限 -->
+    <view class="limit-bar {{limitReached ? 'limit-bar-full' : ''}}">
+      <view class="limit-text">当前配送 {{activeOrders}}/{{maxActiveOrders}} 单</view>
+      <view class="limit-tip" wx:if="{{!canAccept}}">暂停期间不可接新单</view>
+      <view class="limit-tip" wx:elif="{{limitReached}}">已达上限，送达一单后可继续接单</view>
+      <view class="limit-tip" wx:else>还可接 {{remainingOrders}} 单</view>
+    </view>
+
+    <!-- 配送记录入口：只读的历史订单 -->
+    <view class="entry-bar" bindtap="goToHistory">
+      <view class="entry-text">配送记录</view>
+      <view class="entry-arrow">›</view>
+    </view>
+
+    <!-- 异常上报记录入口：只看自己上报的记录与处理状态 -->
+    <view class="entry-bar" bindtap="goToIssues">
+      <view class="entry-text">我的异常上报</view>
+      <view class="entry-arrow">›</view>
+    </view>
+
+    <!-- 可接配送订单 -->
+    <view class="section-title">可接配送订单</view>
+
+    <view wx:if="{{!canAccept}}" class="state">
+      当前不能接新订单，请先处理已有配送
+    </view>
+
+    <view wx:elif="{{available.length === 0}}" class="state">
+      暂无可配送订单
+    </view>
+
+    <block wx:else>
+      <view
+        class="task-card"
+        wx:for="{{available}}"
+        wx:key="id"
+      >
+        <view class="task-head">
+          <view class="shop-name">{{item.shop_name}}</view>
+          <view class="task-count">共 {{item.item_count}} 件</view>
+        </view>
+        <view class="task-line">店铺地址：{{item.shop_address || '未填写'}}</view>
+        <view class="task-line">配送地址：{{item.delivery_address}}</view>
+        <view class="task-line">订单号：{{item.order_no}}</view>
+        <view class="task-line fee-line">本单配送费 {{item.riderFeeYuan}} 元</view>
+
+        <view class="task-actions">
+          <button
+            class="act-btn {{(actingId === item.id || limitReached) ? 'act-btn-disabled' : ''}}"
+            size="mini"
+            data-id="{{item.id}}"
+            disabled="{{actingId === item.id || limitReached}}"
+            loading="{{actingId === item.id}}"
+            bindtap="accept"
+          >{{limitReached ? '已达上限' : '接单'}}</button>
+        </view>
+      </view>
+    </block>
+
+    <!-- 我的配送任务 -->
+    <view class="section-title">我的配送任务</view>
+
+    <view wx:if="{{mine.length === 0}}" class="state">
+      暂无配送任务
+    </view>
+
+    <block wx:else>
+      <view
+        class="task-card"
+        wx:for="{{mine}}"
+        wx:key="id"
+      >
+        <view class="task-head">
+          <view class="shop-name">{{item.shop_name}}</view>
+          <view class="task-count">共 {{item.item_count}} 件</view>
+        </view>
+        <view class="task-line status-line">状态：{{item.statusText}}</view>
+        <view class="task-line">店铺地址：{{item.shop_address || '未填写'}}</view>
+        <view class="task-line">配送地址：{{item.delivery_address}}</view>
+        <view class="task-line">订单号：{{item.order_no}}</view>
+        <view class="task-line fee-line">本单配送费 {{item.riderFeeYuan}} 元</view>
+
+        <!-- 已上报的异常：只提示状态，不提供任何「跳过配送」的入口 -->
+        <view class="issue-hint" wx:if="{{item.issue}}">
+          <view class="issue-hint-title">异常已上报，请按平台处理结果操作</view>
+          <view class="issue-hint-sub">{{item.issue.issue_type_text}} · {{item.issue.status_text}}</view>
+        </view>
+
+        <view class="task-actions">
+          <button
+            wx:if="{{item.status === 'rider_accepted'}}"
+            class="act-btn {{actingId === item.id ? 'act-btn-disabled' : ''}}"
+            size="mini"
+            data-id="{{item.id}}"
+            disabled="{{actingId === item.id}}"
+            loading="{{actingId === item.id}}"
+            bindtap="pickup"
+          >已取餐，开始配送</button>
+
+          <button
+            wx:if="{{item.status === 'delivering'}}"
+            class="act-btn {{actingId === item.id ? 'act-btn-disabled' : ''}}"
+            size="mini"
+            data-id="{{item.id}}"
+            disabled="{{actingId === item.id}}"
+            loading="{{actingId === item.id}}"
+            bindtap="deliver"
+          >确认送达</button>
+
+          <!-- 上报异常：只改异常记录，不改订单状态，取餐/送达按钮照旧 -->
+          <button
+            wx:if="{{item.can_report_issue}}"
+            class="act-btn act-btn-issue {{actingId === item.id ? 'act-btn-disabled' : ''}}"
+            size="mini"
+            data-id="{{item.id}}"
+            disabled="{{actingId === item.id}}"
+            loading="{{actingId === item.id}}"
+            bindtap="reportIssue"
+          >上报异常</button>
+
+          <view wx:if="{{item.status === 'delivered'}}" class="task-hint">
+            等待顾客确认收货
+          </view>
+        </view>
+      </view>
+    </block>
+  </block>
+</view>

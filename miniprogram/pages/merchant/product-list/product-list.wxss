@@ -1,0 +1,172 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #f5f5f5;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #222222;
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.add-btn {
+  margin: 0;
+  padding: 0 24rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #ffffff;
+  background: #222222;
+  border-radius: 28rpx;
+  flex-shrink: 0;
+}
+
+.add-btn::after {
+  border: none;
+}
+
+.state {
+  padding: 40rpx 24rpx;
+  font-size: 28rpx;
+  color: #666666;
+  text-align: center;
+}
+
+.error {
+  color: #d93026;
+}
+
+.product-card {
+  display: flex;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.product-img {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  background: #f0f0f0;
+}
+
+.product-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.product-price {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #d93026;
+  margin-top: 10rpx;
+}
+
+.product-desc {
+  font-size: 26rpx;
+  color: #666666;
+  margin-top: 10rpx;
+}
+
+.product-off {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 10rpx;
+}
+
+/* 商品状态标识 */
+.product-status {
+  display: inline-block;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 16rpx;
+}
+
+.product-status-on_sale {
+  color: #1a7f37;
+  background: #e7f6ec;
+}
+
+.product-status-off_sale {
+  color: #b06b00;
+  background: #fff4e0;
+}
+
+.product-actions {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: 16rpx;
+  gap: 16rpx;
+}
+
+.manage-btn {
+  margin: 0;
+  padding: 0 24rpx;
+  height: 56rpx;
+  line-height: 54rpx;
+  font-size: 24rpx;
+  color: #222222;
+  background: #ffffff;
+  border: 1rpx solid #222222;
+  border-radius: 28rpx;
+}
+
+.manage-btn::after {
+  border: none;
+}
+
+/* 售罄标签：与「已下架」在视觉上并列，表示仍展示但不可购买 */
+.product-status-soldout {
+  color: #b06b00;
+  background: #fff4e0;
+  margin-left: 12rpx;
+}
+
+/* 售罄按钮用中性色，和上下架按钮区分开 */
+.manage-btn-soldout {
+  color: #b06b00;
+  border-color: #b06b00;
+}
+
+.shop-open-state {
+  margin-left: 12rpx;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 商品无图占位（第 27 轮补齐：模板里用了该 class 但样式缺失） */
+.product-img-empty {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  background: #f0f1f5;
+  color: #b0b3b8;
+  font-size: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

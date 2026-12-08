@@ -1,0 +1,141 @@
+<view class="page">
+  <view class="form">
+    <view class="field">
+      <view class="label">店铺头像</view>
+
+      <view wx:if="{{logoPreviewUrl}}" class="image-box">
+        <image
+          class="image-preview"
+          src="{{logoPreviewUrl}}"
+          mode="aspectFill"
+          binderror="removeLogo"
+        />
+        <view class="image-actions">
+          <button class="mini-btn" size="mini" bindtap="chooseLogo" disabled="{{uploadingLogo}}">重新选择</button>
+          <button class="mini-btn" size="mini" bindtap="removeLogo" disabled="{{uploadingLogo}}">移除</button>
+        </view>
+      </view>
+
+      <button
+        wx:else
+        class="pick-btn"
+        loading="{{uploadingLogo}}"
+        disabled="{{uploadingLogo}}"
+        bindtap="chooseLogo"
+      >{{uploadingLogo ? '上传中...' : '选择店铺头像'}}</button>
+
+      <view class="hint">选填，支持 JPEG / PNG / WebP，不超过 5MB</view>
+    </view>
+
+    <view class="field">
+      <view class="label">店铺名称<text class="required">*</text></view>
+      <input
+        class="input"
+        value="{{name}}"
+        maxlength="50"
+        placeholder="请输入店铺名称（必填）"
+        bindinput="onNameInput"
+      />
+    </view>
+
+    <view class="field">
+      <view class="label">地址</view>
+      <input
+        class="input"
+        value="{{address}}"
+        maxlength="255"
+        placeholder="请输入店铺地址（选填）"
+        bindinput="onAddressInput"
+      />
+    </view>
+
+    <view class="field">
+      <view class="label">联系电话</view>
+      <input
+        class="input"
+        value="{{phone}}"
+        maxlength="30"
+        placeholder="请输入联系电话（选填）"
+        bindinput="onPhoneInput"
+      />
+    </view>
+
+    <!-- 营业状态只在编辑已有店铺时出现；新建店铺固定为营业中 -->
+    <view wx:if="{{editing}}" class="field field-last">
+      <view class="label">营业状态</view>
+      <view class="status-row">
+        <view class="status-text">{{status === 'online' ? '营业中（顾客可见、可下单）' : '休息中（顾客不可见、不能下单）'}}</view>
+        <switch
+          checked="{{status === 'online'}}"
+          color="#222222"
+          bindchange="onStatusChange"
+        />
+      </view>
+      <view class="hint">停业后顾客看不到该店铺，已下单的订单仍可正常完成</view>
+    </view>
+
+    <!-- 营业时间：不启用表示全天可下单；启用后按每天的时间段自动判断 -->
+    <view class="field">
+      <view class="label">营业时间</view>
+      <view class="status-row">
+        <view class="status-text">{{hoursEnabled ? '已启用每日营业时间' : '未启用（全天可下单）'}}</view>
+        <switch
+          checked="{{hoursEnabled}}"
+          color="#222222"
+          bindchange="onHoursToggle"
+        />
+      </view>
+      <view class="hint">关闭表示不限制时间；需要全天营业时请保持关闭</view>
+    </view>
+
+    <view wx:if="{{hoursEnabled}}" class="field field-last">
+      <view class="label">每日营业时段</view>
+      <view class="time-row">
+        <picker mode="time" value="{{openTime}}" bindchange="onOpenTimeChange">
+          <view class="time-picker">开始 {{openTime}}</view>
+        </picker>
+        <text class="time-sep">至</text>
+        <picker mode="time" value="{{closeTime}}" bindchange="onCloseTimeChange">
+          <view class="time-picker">结束 {{closeTime}}</view>
+        </picker>
+      </view>
+      <view class="hint">{{hoursHint}}</view>
+      <view class="hint">结束时间早于开始时间表示营业到次日凌晨（例如 18:00—02:00）；开始与结束不能相同</view>
+    </view>
+  </view>
+
+  <!-- 费用：包装费商家自己定；配送费/抽佣/骑手配送费由平台设置，这里只读 -->
+  <view class="section">
+    <view class="section-title">费用设置</view>
+
+    <view class="field field-last">
+      <view class="label">包装费（元 / 每单）</view>
+      <input
+        class="input"
+        type="digit"
+        maxlength="10"
+        placeholder="例如 2.00，可不填（默认 0）"
+        value="{{packagingFeeYuan}}"
+        bindinput="onPackagingFeeInput"
+      />
+      <view class="hint">包装费按每单固定收取，会计入顾客实付；只有你能修改这一项</view>
+    </view>
+
+    <view wx:if="{{platformRules}}" class="field field-last">
+      <view class="label">平台费用规则（只读）</view>
+      <view class="hint">配送费 {{platformRules.deliveryYuan}} 元 / 单，由顾客支付</view>
+      <view class="hint">平台服务费抽佣 {{platformRules.commissionText}}%（只按商品金额计算）</view>
+      <view class="hint">骑手配送费 {{platformRules.riderFeeYuan}} 元 / 单，由平台承担</view>
+      <view class="hint">以上三项需要联系平台管理员修改，商家端不提供编辑入口</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loadingShop}}" class="hint">正在加载店铺信息...</view>
+
+  <button
+    class="submit-btn {{(submitting || uploadingLogo || loadingShop) ? 'submit-btn-disabled' : ''}}"
+    loading="{{submitting}}"
+    disabled="{{submitting || uploadingLogo || loadingShop}}"
+    bindtap="submit"
+  >{{submitting ? '提交中...' : (editing ? '保存修改' : '保存')}}</button>
+</view>

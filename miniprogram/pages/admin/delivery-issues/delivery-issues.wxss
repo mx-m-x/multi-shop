@@ -1,0 +1,192 @@
+.page {
+  padding: 24rpx 24rpx 48rpx;
+  background: #f6f7f9;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.header {
+  margin-bottom: 20rpx;
+}
+
+.header-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.header-sub {
+  font-size: 24rpx;
+  color: #888888;
+  margin-top: 8rpx;
+}
+
+.tabs {
+  display: flex;
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  font-size: 26rpx;
+  color: #666666;
+  padding: 14rpx 0;
+  border-radius: 10rpx;
+}
+
+.tab-active {
+  background: #2f6bff;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.filters {
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.filter-picker {
+  font-size: 26rpx;
+  color: #333333;
+  padding: 12rpx 0;
+}
+
+.filter-input {
+  font-size: 26rpx;
+  color: #333333;
+  border: 1rpx solid #e5e6eb;
+  border-radius: 8rpx;
+  padding: 12rpx 14rpx;
+  margin-top: 12rpx;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.filter-btn {
+  background: #2f6bff;
+  color: #ffffff;
+  font-size: 24rpx;
+  border-radius: 8rpx;
+}
+
+.filter-btn-plain {
+  background: #f0f1f5;
+  color: #444444;
+}
+
+.summary {
+  font-size: 24rpx;
+  color: #888888;
+  margin-bottom: 12rpx;
+}
+
+.state {
+  text-align: center;
+  color: #999999;
+  font-size: 26rpx;
+  padding: 40rpx 0;
+}
+
+.state.error {
+  color: #d93026;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 14rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.card-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.status-tag {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+}
+
+.status-open {
+  background: #fff3e0;
+  color: #c76a00;
+}
+
+.status-processing {
+  background: #e8f0ff;
+  color: #2f6bff;
+}
+
+.status-resolved {
+  background: #e9f7ee;
+  color: #1a7f37;
+}
+
+.card-line {
+  font-size: 26rpx;
+  color: #555555;
+  line-height: 1.7;
+}
+
+.detail {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f1f5;
+}
+
+.detail-line {
+  font-size: 25rpx;
+  color: #666666;
+  line-height: 1.8;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.act-btn {
+  background: #2f6bff;
+  color: #ffffff;
+  font-size: 24rpx;
+  border-radius: 8rpx;
+}
+
+.act-btn-plain {
+  background: #f0f1f5;
+  color: #444444;
+}
+
+.detail-done {
+  font-size: 24rpx;
+  color: #1a7f37;
+  align-self: center;
+}
+
+.detail-note {
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  color: #999999;
+  line-height: 1.6;
+}

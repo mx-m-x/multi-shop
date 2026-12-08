@@ -1,0 +1,66 @@
+<view class="page">
+  <view class="header">
+    <view class="header-title">平台费用规则</view>
+    <view class="header-sub">配送费由顾客支付、首版归平台；抽佣只按商品金额计算；骑手配送费由平台承担。改动只影响之后的新订单。</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">{{errorMessage}}</view>
+
+  <view wx:elif="{{list.length === 0}}" class="state">还没有店铺</view>
+
+  <block wx:else>
+    <view class="card" wx:for="{{list}}" wx:key="shop_id">
+      <view class="card-head">
+        <view class="card-name">{{item.shop_name}}</view>
+        <view class="card-status status-{{item.shop_status}}">{{item.shop_status === 'online' ? '营业中' : '休息中'}}</view>
+      </view>
+
+      <view class="card-line">商家：{{item.merchant_name || '未命名'}} · 店铺 ID {{item.shop_id}}</view>
+      <view class="card-line">包装费（商家自定）：{{item.packagingYuan}} 元</view>
+      <view class="card-line">配送费（顾客付）：{{item.deliveryYuan}} 元</view>
+      <view class="card-line">平台抽佣：{{item.commissionPercent}}%（按商品金额）</view>
+      <view class="card-line">骑手配送费（平台承担）：{{item.riderFeeYuan}} 元</view>
+
+      <view class="card-actions">
+        <button
+          class="primary-btn"
+          data-id="{{item.shop_id}}"
+          bindtap="openEditor"
+          disabled="{{saving}}"
+        >修改平台规则</button>
+      </view>
+    </view>
+
+    <view wx:if="{{hasMore}}" class="more-bar">
+      <button class="ghost-btn" loading="{{loadingMore}}" disabled="{{loadingMore}}" bindtap="loadMore">
+        {{loadingMore ? '加载中…' : '加载更多'}}
+      </button>
+    </view>
+
+    <view wx:else class="list-end">共 {{total}} 家店铺，已全部加载</view>
+  </block>
+
+  <view class="editor-mask" wx:if="{{editingId}}">
+    <view class="editor-panel">
+      <view class="editor-title">修改「{{editingName}}」的平台费用</view>
+
+      <view class="editor-label">配送费（元 / 单，顾客支付）</view>
+      <input class="editor-input" type="digit" value="{{deliveryYuan}}" bindinput="onDeliveryInput" />
+
+      <view class="editor-label">平台抽佣比例（%，只按商品金额，最多 {{commissionMaxPercent}}%）</view>
+      <input class="editor-input" type="digit" value="{{commissionPercent}}" bindinput="onCommissionInput" />
+
+      <view class="editor-label">骑手配送费（元 / 单，平台承担）</view>
+      <input class="editor-input" type="digit" value="{{riderFeeYuan}}" bindinput="onRiderFeeInput" />
+
+      <view class="editor-tip">包装费归商家，这里不会修改它。本次改动只对之后创建的新订单生效。</view>
+
+      <view class="editor-actions">
+        <button class="ghost-btn" bindtap="closeEditor" disabled="{{saving}}">取消</button>
+        <button class="primary-btn" loading="{{saving}}" disabled="{{saving}}" bindtap="save">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

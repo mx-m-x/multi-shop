@@ -1,0 +1,108 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="state">
+    正在加载商品...
+  </view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">
+    {{errorMessage}}
+  </view>
+
+  <block wx:else>
+    <view class="card">
+      <view class="shop-name">{{shop.name}}</view>
+
+      <view class="line" wx:for="{{lines}}" wx:key="product_id">
+        <image
+          wx:if="{{item.imageUrl}}"
+          class="line-img"
+          src="{{item.imageUrl}}"
+          mode="aspectFill"
+          data-index="{{index}}"
+          binderror="onLineImageError"
+        />
+        <view class="line-main">
+          <view class="line-name">{{item.name}}</view>
+          <view class="line-sub">{{item.unitYuan}} 元 × {{item.quantity}}</view>
+        </view>
+        <view class="line-amount">{{item.subtotalYuan}} 元</view>
+      </view>
+
+      <!-- 费用明细：商品金额 + 包装费 + 配送费 = 实付（最终以后端下单结果为准） -->
+      <view class="fee-row">
+        <text class="fee-label">商品金额（{{selectedCount}} 件）</text>
+        <text class="fee-value">{{goodsYuan}} 元</text>
+      </view>
+      <view class="fee-row">
+        <text class="fee-label">包装费</text>
+        <text class="fee-value">{{packagingYuan}} 元</text>
+      </view>
+      <view class="fee-row">
+        <text class="fee-label">配送费</text>
+        <text class="fee-value">{{deliveryYuan}} 元</text>
+      </view>
+
+      <view class="total-row">
+        <text class="total-label">实付金额</text>
+        <text class="total-amount">{{totalYuan}} 元</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="field">
+        <view class="label">收货人<text class="required">*</text></view>
+        <input
+          class="input"
+          value="{{receiverName}}"
+          maxlength="50"
+          placeholder="请输入收货人姓名"
+          bindinput="onReceiverNameInput"
+        />
+      </view>
+
+      <view class="field">
+        <view class="label">手机号<text class="required">*</text></view>
+        <input
+          class="input"
+          value="{{receiverPhone}}"
+          maxlength="20"
+          type="number"
+          placeholder="请输入手机号"
+          bindinput="onReceiverPhoneInput"
+        />
+      </view>
+
+      <view class="field">
+        <view class="label">配送地址<text class="required">*</text></view>
+        <input
+          class="input"
+          value="{{deliveryAddress}}"
+          maxlength="255"
+          placeholder="请输入配送地址"
+          bindinput="onDeliveryAddressInput"
+        />
+      </view>
+
+      <view class="field field-last">
+        <view class="label">备注</view>
+        <input
+          class="input"
+          value="{{remark}}"
+          maxlength="500"
+          placeholder="选填"
+          bindinput="onRemarkInput"
+        />
+      </view>
+    </view>
+
+    <view class="pay-window-hint" wx:if="{{payTimeoutText}}">
+      下单后请在 {{payTimeoutText}} 内完成支付，超时订单会自动取消
+    </view>
+
+    <button
+      class="submit-btn {{submitting ? 'submit-btn-disabled' : ''}}"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bindtap="submit"
+    >{{submitting ? '提交中...' : '提交订单'}}</button>
+  </block>
+</view>

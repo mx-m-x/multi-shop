@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="header">
+    <view class="header-title">系统管理</view>
+    <view class="header-sub">以下数据只用于排查问题，所有敏感读取都会记录审计日志</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <view wx:elif="{{errorMessage}}" class="state error">{{errorMessage}}</view>
+
+  <block wx:else>
+    <view class="stat-grid">
+      <view class="stat-card">
+        <view class="stat-value">{{overview.users}}</view>
+        <view class="stat-label">用户数</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{overview.merchants}}</view>
+        <view class="stat-label">商家数</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{overview.shops}}</view>
+        <view class="stat-label">店铺数</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{overview.riders}}</view>
+        <view class="stat-label">骑手数</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{overview.orders}}</view>
+        <view class="stat-label">订单数</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{overview.completed_orders}}</view>
+        <view class="stat-label">已完成订单</view>
+      </view>
+    </view>
+
+    <view class="section-title">管理功能</view>
+
+    <button class="entry-btn" bindtap="goUsers">
+      <view class="entry-name">用户管理</view>
+      <view class="entry-desc">查看账号、启用/禁用、授予或回收普通管理员</view>
+    </button>
+
+    <button class="entry-btn" bindtap="goAudit">
+      <view class="entry-name">审计日志</view>
+      <view class="entry-desc">按操作者、动作、时间查询管理操作记录</view>
+    </button>
+
+    <button class="entry-btn" bindtap="goOrder">
+      <view class="entry-name">订单排查</view>
+      <view class="entry-desc">按订单号查看全站订单（只读，默认隐藏身份凭据）</view>
+    </button>
+  </block>
+</view>
