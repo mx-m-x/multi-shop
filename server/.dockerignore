@@ -1,0 +1,10 @@
+node_modules
+.env
+.env.*
+uploads/*
+tests
+*.log
+*.pem
+*.key
+*.p12
+*.pfx

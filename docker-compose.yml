@@ -1,0 +1,63 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?请先在 .env 中设置 MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME:-multi_shop}
+      MYSQL_USER: ${DB_USER:-multishop}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?请先在 .env 中设置 DB_PASSWORD}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+08:00
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database:/docker-init/database:ro
+      - ./deploy/docker-init-db.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+
+  api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${API_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      HOST: 0.0.0.0
+      PORT: 3000
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: ${DB_USER:-multishop}
+      DB_PASSWORD: ${DB_PASSWORD:?请先在 .env 中设置 DB_PASSWORD}
+      DB_NAME: ${DB_NAME:-multi_shop}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      ENABLE_DEV_PAYMENT: ${ENABLE_DEV_PAYMENT:-false}
+      SHOP_SELF_APPLY_ENABLED: ${SHOP_SELF_APPLY_ENABLED:-false}
+      WECHAT_PAY_ENABLED: ${WECHAT_PAY_ENABLED:-false}
+      ORDER_PAYMENT_TIMEOUT_SECONDS: ${ORDER_PAYMENT_TIMEOUT_SECONDS:-900}
+      ORDER_EXPIRE_SCAN_INTERVAL_MS: ${ORDER_EXPIRE_SCAN_INTERVAL_MS:-30000}
+      TOKEN_CLEANUP_INTERVAL_MS: ${TOKEN_CLEANUP_INTERVAL_MS:-3600000}
+      TZ: Asia/Shanghai
+    volumes:
+      - uploads_data:/app/uploads
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  mysql_data:
+  uploads_data:

@@ -1,0 +1,186 @@
+name: DevSecOps CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shellcheck:
+    name: Shell Script Lint (ShellCheck)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ShellCheck on deployment & backup scripts
+        run: |
+          shellcheck --severity=warning deploy/deploy.sh deploy/backup.sh deploy/docker-init-db.sh
+
+  security-hygiene:
+    name: Security & Hygiene Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install dependencies
+        working-directory: server
+        run: npm ci
+
+      - name: Check JS syntax across server & miniprogram
+        run: |
+          find server miniprogram -name "*.js" -not -path "*/node_modules/*" -print0 | xargs -0 -n1 node --check
+
+      - name: Production dependency vulnerability audit (npm audit)
+        working-directory: server
+        run: npm audit --omit=dev --audit-level=high --registry=https://registry.npmjs.org
+
+      - name: Secret & sensitive artifact guard
+        run: |
+          set -euo pipefail
+          # 1. 禁止提交 .env / .env.*（*.example 除外）或私钥/证书文件
+          if find . -maxdepth 4 \( -name ".env" -o \( -name ".env.*" ! -name "*.example" \) -o -name "*.pem" -o -name "*.key" -o -name "*.p12" -o -name "*.pfx" \) -not -path "./.git/*" -not -path "./server/node_modules/*" | grep -q .; then
+            echo "::error::Sensitive file (.env / .pem / .key / .p12 / .pfx) found in repository!"
+            exit 1
+          fi
+          # 2. 检查是否存在明文私钥块
+          if grep -rn --exclude-dir=.git --exclude-dir=node_modules "BEGIN \(RSA \|EC \|\)PRIVATE KEY" . ; then
+            echo "::error::Hardcoded private key detected!"
+            exit 1
+          fi
+          # 3. 检查小程序配置是否误含真实 AppID
+          if grep -Eq '"appid"\s*:\s*"wx[0-9a-f]{16}"' miniprogram/project.config.json; then
+            echo "::error::Real WeChat AppID detected in miniprogram/project.config.json!"
+            exit 1
+          fi
+          echo "Security & hygiene checks passed."
+
+  docker-build:
+    name: Docker Build & Compose Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate docker-compose.yml (fail-closed env check)
+        env:
+          MYSQL_ROOT_PASSWORD: ci_validate_only_root_pwd
+          DB_PASSWORD: ci_validate_only_db_pwd
+        run: docker compose config -q
+      - name: Build production API image (non-root)
+        run: docker build -t multi-shop-api:ci ./server
+
+  integration-tests:
+    name: MySQL 8 Migrations + Restore Drill + Integration Suites
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci_root_password
+          MYSQL_DATABASE: multi_shop
+          MYSQL_USER: multishop
+          MYSQL_PASSWORD: ci_db_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci_root_password --silent"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=20
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: server
+        run: npm ci
+
+      - name: Create CI server/.env
+        run: |
+          cat <<'EOF' > server/.env
+          DB_HOST=127.0.0.1
+          DB_PORT=3306
+          DB_USER=multishop
+          DB_PASSWORD=ci_db_password
+          DB_NAME=multi_shop
+          PORT=3000
+          NODE_ENV=development
+          ENABLE_DEV_PAYMENT=true
+          RL_CREATE_ORDER_MAX=200
+          EOF
+
+      - name: Import schema.sql and verify idempotent migrations (x2)
+        env:
+          MYSQL_PWD: ci_db_password
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u multishop --default-character-set=utf8mb4 multi_shop < database/schema.sql
+          for round in 1 2; do
+            echo "=== Migration round ${round} ==="
+            for f in database/migrations/*.sql; do
+              echo "  -> ${f}"
+              mysql -h 127.0.0.1 -P 3306 -u multishop --default-character-set=utf8mb4 multi_shop < "${f}"
+            done
+          done
+
+      - name: Backup & restore verification drill (mysqldump -> gzip -> restore -> verify)
+        env:
+          MYSQL_PWD: ci_root_password
+        run: |
+          set -euo pipefail
+          mysqldump --single-transaction --routines --triggers --set-gtid-purged=OFF \
+            --default-character-set=utf8mb4 -h 127.0.0.1 -P 3306 -u root multi_shop | gzip -9 > /tmp/ci-backup.sql.gz
+          gzip -t /tmp/ci-backup.sql.gz
+          mysql -h 127.0.0.1 -P 3306 -u root -e "DROP DATABASE IF EXISTS multi_shop_restore_drill; CREATE DATABASE multi_shop_restore_drill DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;"
+          gunzip -c /tmp/ci-backup.sql.gz | mysql -h 127.0.0.1 -P 3306 -u root multi_shop_restore_drill
+          TABLES=$(mysql -N -B -h 127.0.0.1 -P 3306 -u root -e "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='multi_shop_restore_drill';")
+          PERMS=$(mysql -N -B -h 127.0.0.1 -P 3306 -u root -e "SELECT COUNT(*) FROM multi_shop_restore_drill.permissions;")
+          echo "Restored tables=${TABLES}, permissions=${PERMS}"
+          test "${TABLES}" -eq 18
+          test "${PERMS}" -ge 11
+          mysql -h 127.0.0.1 -P 3306 -u root -e "DROP DATABASE multi_shop_restore_drill;"
+          rm -f /tmp/ci-backup.sql.gz
+
+      - name: Run deployment drill (init-accounts + super_admin auth)
+        working-directory: server
+        run: npm run test:deploy-drill
+
+      - name: Seed CI baseline fixtures
+        working-directory: server
+        run: node tests/seed-test-db.js --confirm-test-db
+
+      - name: Start API server & run full 27-suite regression tests
+        working-directory: server
+        run: |
+          node index.js > /tmp/multi-shop-ci.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill ${SERVER_PID} 2>/dev/null || true' EXIT
+
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/api/health >/dev/null 2>&1; then
+              echo "Server is healthy."
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3000/api/health
+
+          npm test
